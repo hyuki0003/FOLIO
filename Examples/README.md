@@ -7,8 +7,8 @@
 | **IEEE Transactions on Signal Processing** | **Signal Processing** |
 | [![IEEE 2단 원고 첫 페이지](ieee-tsp/exports/first-page.png)](ieee-tsp/exports/preview.pdf) | [![Elsevier 1단 심사용 원고 첫 페이지](elsevier-sp/exports/first-page.png)](elsevier-sp/exports/preview.pdf) |
 | 10pt · [PDF 1쪽](ieee-tsp/exports/preview.pdf) | 12pt · [PDF 4쪽](elsevier-sp/exports/preview.pdf) |
-| [Overleaf에서 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2FExamples%2Fieee-tsp%2Fexports%2Fsource.zip) | [Overleaf에서 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2FExamples%2Felsevier-sp%2Fexports%2Fsource.zip) |
-| [소스 ZIP](ieee-tsp/exports/source.zip?raw=true) · [main.tex](ieee-tsp/main.tex) | [소스 ZIP](elsevier-sp/exports/source.zip?raw=true) · [main.tex](elsevier-sp/main.tex) |
+| [Overleaf 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2FExamples%2Fieee-tsp%2Fexports%2Fsource.zip) | [Overleaf 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2FExamples%2Felsevier-sp%2Fexports%2Fsource.zip) |
+| [ZIP](ieee-tsp/exports/source.zip?raw=true) · [main.tex](ieee-tsp/main.tex) | [ZIP](elsevier-sp/exports/source.zip?raw=true) · [main.tex](elsevier-sp/main.tex) |
 
 **그래프와 표**를 비교하려면 IEEE 1쪽 오른쪽 단과 Elsevier 3쪽을 보세요. 참고문헌은 각각 1쪽과 4쪽에서 확인할 수 있습니다.
 
@@ -21,7 +21,7 @@
 
 ## Overleaf에서 편집하기
 
-표의 **Overleaf에서 열기**는 [Overleaf의 가져오기 기능](https://www.overleaf.com/devs)으로 공개 예제 ZIP을 불러옵니다. 직접 가져오려면 원하는 **소스 ZIP**을 내려받아 Overleaf에서 **New Project → Upload Project**를 선택하세요. [프로젝트 업로드 안내](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project)
+표에서 **Overleaf 열기**를 누르면 [Overleaf의 가져오기 기능](https://www.overleaf.com/devs)으로 공개 예제 ZIP을 불러옵니다. 직접 가져오려면 원하는 **ZIP**을 내려받아 Overleaf에서 **New Project → Upload Project**를 선택하세요. [프로젝트 업로드 안내](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project)
 
 두 ZIP 모두 루트에 `main.tex`와 `references.bib`가 있고 그래프는 `figures/gain.tex`에서 그립니다. `main.tex`를 주 문서로 지정하고 **pdfLaTeX**로 컴파일하세요. 제목이나 그래프 범례를 바꾼 뒤 **Recompile**을 누르면 변경된 지면을 확인할 수 있습니다.
 

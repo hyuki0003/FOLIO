@@ -226,14 +226,14 @@ python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
 
 ### 저널별 조판 예시
 
-같은 이동평균 필터 원고에 두 저널의 양식을 적용했습니다. 첫 페이지를 누르면 전체 PDF가 열립니다. 같은 그래프와 표가 IEEE에서는 1쪽, Elsevier에서는 3쪽에 있습니다.
+이동평균 필터 원고 한 편을 *IEEE Transactions on Signal Processing*과 Elsevier의 *Signal Processing* 양식으로 조판했습니다. 첫 페이지를 눌러 전체 PDF를 열고, IEEE 1쪽과 Elsevier 3쪽의 그래프와 표를 비교해 보세요.
 
 | IEEE · 2단 | Elsevier · 1단 |
 |:---:|:---:|
 | [![IEEE Transactions on Signal Processing 예시 첫 페이지](Examples/ieee-tsp/exports/first-page.png)](Examples/ieee-tsp/exports/preview.pdf) | [![Elsevier Signal Processing 예시 첫 페이지](Examples/elsevier-sp/exports/first-page.png)](Examples/elsevier-sp/exports/preview.pdf) |
 | [PDF 1쪽](Examples/ieee-tsp/exports/preview.pdf) · [ZIP](Examples/ieee-tsp/exports/source.zip?raw=true) | [PDF 4쪽](Examples/elsevier-sp/exports/preview.pdf) · [ZIP](Examples/elsevier-sp/exports/source.zip?raw=true) |
 
-[원본 보기와 Overleaf로 열기](Examples/) · [내 원고에 적용하기](Examples/README.md#내-원고에-적용하기)
+[원본과 Overleaf 링크](Examples/) · [내 원고에 적용하기](Examples/README.md#내-원고에-적용하기)
 
 ## 검토실에서 수정 요청하기
 
