@@ -1,12 +1,9 @@
-<p align="center">
-  <a href="#첫-프로젝트-만들기"><img src="assets/banner.png" alt="FOLIO" width="100%"></a>
-</p>
-
-<h1 align="center">FOLIO</h1>
+<h1 align="center">
+  <a href="#첫-프로젝트-만들기"><img src="assets/banner.png" alt="FOLIO — For Our Logical Ideas &amp; Originality" width="100%"></a>
+</h1>
 
 <p align="center">
-  <strong>For Our Logical Ideas &amp; Originality</strong><br>
-  Codex와 Claude Code를 위한 논문 작성 도구
+  <strong>Codex와 Claude Code를 위한 논문 작성 도구</strong>
 </p>
 
 <p align="center">
