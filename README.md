@@ -19,7 +19,7 @@ FOLIO는 **연구 스킬 8개와 PDF 검토실**을 제공합니다. 선행연�
 
 1. **Codex 또는 Claude Code**에 질문과 자료를 건네고 문헌 조사, 분석, 집필을 요청합니다.
 2. **FOLIO 검토실**에서 내보낸 리뷰를 대화에 첨부해 원고 수정을 요청합니다.
-3. **Git**에 원고와 심사 이력을 기록하고 GitHub에서 공동 연구자와 공유합니다.
+3. **Git**으로 원고와 심사 이력을 관리하고, 최종 프로젝트는 **Overleaf**에서 공유합니다.
 
 **[설치하기](#첫-프로젝트-만들기)** · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [스킬 가이드](skills/README.md)
 
@@ -311,29 +311,3 @@ $paper-review 확인한 개정본과 답변서로 review1/round1 재심을 진�
 ```
 
 개정을 마치면 최종 PDF, 소스 ZIP과 저자 답변서가 같은 판본을 가리키는지 확인하세요. [심사 절차와 판정 기준](skills/paper-review/references/panel.md) · [개정과 재심 요청문](skills/README.md#독립-심사와-재심)
-
-## 공유와 개인정보
-
-공동 연구자에게는 이 저장소 주소를 보내거나 `FOLIO/`에서 아래 명령으로 스킬과 오프라인 검토 도구만 복사하세요.
-
-```sh
-python3 -B skills/portable.py share ../folio-share/skills
-```
-
-생성된 `folio-share/skills/` 폴더를 그대로 전달합니다. 실제 원고와 심사 기록은 별도 작업 폴더에서 관리하고 계정과 API 키는 각자 설정하세요.
-
-**검토 HTML에는 카탈로그에 등록한 모든 원고의 PDF와 소스가 포함됩니다.** 공유 대상이 다르면 카탈로그를 나눠 빌드하세요. 내보낸 리뷰에도 원문과 저장소 링크가 포함될 수 있습니다.
-
-<details>
-<summary><strong>배포본 테스트 실행하기</strong></summary>
-
-`FOLIO/`에서 실행하세요. Python 3.10 이상, Git, Node.js 24, Poppler가 필요합니다. pdfLaTeX와 BibTeX를 준비하면 문서 출력도 확인할 수 있습니다. 테스트는 임시 폴더를 사용하며 외부 계정이 필요하지 않습니다.
-
-```sh
-python3 -B -m unittest discover -s skills -p 'test_*.py'
-python3 -B review/test_build.py
-node --test review/server/*.test.mjs review/test_*.mjs
-python3 -B tools/test_overleaf.py
-```
-
-</details>
