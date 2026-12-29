@@ -104,8 +104,8 @@ def local(args, record, command):
     metrics = run / "metrics.json"
     env = dict(os.environ, FOLIO_RUN_DIR=str(run), FOLIO_METRICS=str(metrics), FOLIO_CONFIG=str(config),
                FOLIO_METHOD=args.method, FOLIO_SEED=str(args.seed))
-    status = dict(exp_id=args.id, state="running", exit_code=None, log="run.log",
-                  started_at=now(), last_heartbeat=now())
+    status = {"exp_id": args.id, "state": "running", "exit_code": None, "log": "run.log",
+              "started_at": now(), "last_heartbeat": now()}
     write(run / "status.json", status)
     with (run / "run.log").open("xb") as log:
         try:
@@ -160,12 +160,12 @@ def imported(args, record, plan):
         record["job_id"] = args.job_id
     record["artifact_sha256"] = hashes
     source = safe(args.source)
-    status = dict(exp_id=args.id, started_at=None, last_heartbeat=None, log=None)
+    status = {"exp_id": args.id, "started_at": None, "last_heartbeat": None, "log": None}
     if source.is_dir():
-        record["source"] = "codex"
+        record["source"] = "run-dir"
         original = artifact(source / "status.json", "status.json")
         state, code = original.get("state"), original.get("exit_code")
-        check(state in STATES and (code is None or type(code) is int), "Invalid Codex status.")
+        check(state in STATES and (code is None or type(code) is int), "Invalid run status.")
         status.update(state=state, exit_code=code)
         for key in ("started_at", "last_heartbeat", "ended_at"):
             value = original.get(key)
@@ -245,7 +245,7 @@ def main():
         if args.seed != "fixed":
             args.seed = int(args.seed)
         check(args.seed in plan["seeds"], "Unplanned seed.")
-        record = dict(run_id=args.id, plan_sha256=fingerprint, method=args.method, seed=args.seed)
+        record = {"run_id": args.id, "plan_sha256": fingerprint, "method": args.method, "seed": args.seed}
         record.update({k: plan[k] for k in CONDITIONS})
         if args.action == "start":
             check(plan["kind"] == "experiment", "Retrospective plans are import only.")

@@ -18,7 +18,7 @@ node review/assemble.mjs --html review/index.local.html
 논문을 시작한 뒤 **본인이 관리하는 개인 작업 저장소**에서 실행하세요. `my-study`를 본인의 논문 ID로 바꾸세요. 배포본의 `.gitignore`는 `papers/`를 보호합니다. 아래 `git add -f`는 선택한 네 파일을 Git에 포함하므로 먼저 저장소와 공개 범위를 확인하세요. 로컬 검토에는 원격 푸시가 필요 없습니다.
 
 ```sh
-python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
+python3 -B skills/paper-writing/scripts/export.py papers/my-study
 git add -f -- papers/my-study/main.tex papers/my-study/references.bib \
   papers/my-study/exports/preview.pdf papers/my-study/exports/source.zip
 git diff --cached --stat

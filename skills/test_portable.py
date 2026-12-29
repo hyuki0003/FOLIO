@@ -10,7 +10,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from portable import CODEX, CONTENTS, READER, ROOT
+from portable import CLIENTS, CODEX, CONTENTS, READER, ROOT
 
 try:
     import tomllib
@@ -65,14 +65,48 @@ class PortableKit(unittest.TestCase):
         for name in READER:
             self.assertEqual((ROOT.parent / name).read_bytes(), (self.kit / name).read_bytes(), name)
 
-    @unittest.skipUnless(os.name == "posix", "symlink behavior")
-    def test_folio_checkout_already_uses_the_same_skills(self):
-        repo = self.kit.parent
-        (repo / CODEX).parent.mkdir()
-        (repo / CODEX).symlink_to("../skills", target_is_directory=True)
-        self.assertIn("0 files added", self.cli(self.installer, "install", repo))
-        for skill in CONTENTS:
-            self.assertTrue((repo / CODEX / skill / "SKILL.md").samefile(self.kit / skill / "SKILL.md"))
+    @unittest.skipUnless(os.name == "posix" and (ROOT.parent / "review/README.md").is_file(), "full checkout")
+    def test_folio_checkout_links_both_clients_before_setup(self):
+        for client, path in CLIENTS.items():
+            with self.subTest(client=client):
+                link = ROOT.parent / path
+                self.assertEqual(os.readlink(link), "../skills")
+                for name in CONTENTS:
+                    self.assertTrue((link / name / "SKILL.md").samefile(ROOT / name / "SKILL.md"))
+
+    @unittest.skipUnless(os.name == "posix" and shutil.which("node"), "links and Node.js")
+    def test_clients_share_skills_mcp_commands_and_workspace(self):
+        self.project = self.kit.parent
+        for path in CLIENTS.values():
+            link = self.project / path
+            link.parent.mkdir()
+            link.symlink_to("../skills", target_is_directory=True)
+        for client in ("claude", "codex"):
+            result = self.cli(self.installer, "setup", "--client", client, "--with-mcp")
+            for name in CONTENTS:
+                self.assertIn("OK " + name, result)
+        self.assertEqual(list((self.project / "papers").iterdir()), [])
+        reader = self.project / "review/index.local.html"
+        original = reader.read_bytes()
+        config = json.loads((self.project / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
+        for name in ("literature", "zotero"):
+            script = self.kit / "research-integrations/scripts" / f"{name}_mcp.py"
+            self.assertEqual(config[name]["args"][4], str(script.resolve()))
+        if tomllib is not None:
+            servers = tomllib.loads((self.project / ".codex/config.toml").read_text(encoding="utf-8"))["mcp_servers"]
+            for name in ("literature", "zotero"):
+                for field in ("command", "args"):
+                    self.assertEqual(servers[name][field], config[name][field])
+        self.cli(CODEX / "research-setup/scripts/project.py", "init", "demo")
+        draft = self.project / "papers/demo/main.tex"
+        draft.write_text("unfinished draft")
+        (self.kit / "paper-review/SKILL.md").write_text("shared edit")
+        for client, path in CLIENTS.items():
+            output = self.cli(self.installer, "setup", "--client", client, "--with-mcp")
+            self.assertIn("0 files added", output)
+            self.assertEqual((self.project / path / "paper-review/SKILL.md").read_text(), "shared edit")
+            self.assertEqual(draft.read_text(), "unfinished draft")
+            self.assertEqual(reader.read_bytes(), original)
 
     def test_both_project_locations_and_repeat_installation(self):
         for client, prefix in [("codex", CODEX), ("claude", Path(".claude/skills"))]:
@@ -94,13 +128,15 @@ class PortableKit(unittest.TestCase):
         self.assertFalse((self.project / ".claude/settings.json").exists())
 
     def test_conflict_prevents_partial_install(self):
-        existing = self.project / CODEX / "paper-writing/SKILL.md"
-        existing.parent.mkdir(parents=True)
-        existing.write_text("my existing workflow", encoding="utf-8")
-        self.cli(self.installer, "install", self.project, "--with-reader", success=False)
-        self.assertEqual("my existing workflow", existing.read_text(encoding="utf-8"))
-        self.assertFalse((self.project / CODEX / "research-setup").exists())
-        self.assertFalse((self.project / "review").exists())
+        for client, path in CLIENTS.items():
+            with self.subTest(client=client):
+                existing = self.project / path / "paper-writing/SKILL.md"
+                existing.parent.mkdir(parents=True)
+                existing.write_text("my existing workflow", encoding="utf-8")
+                self.cli(self.installer, "install", self.project, "--client", client, "--with-reader", success=False)
+                self.assertEqual("my existing workflow", existing.read_text(encoding="utf-8"))
+                self.assertFalse((self.project / path / "research-setup").exists())
+                self.assertFalse((self.project / "review").exists())
 
     @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
     def test_setup_prepares_space_before_any_paper(self):

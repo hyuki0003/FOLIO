@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="#codex로-한-번에-설치하기"><img src="assets/banner.png" alt="FOLIO — For Our Logical Ideas &amp; Originality" width="100%"></a>
+  <a href="#한-번에-설치하기"><img src="assets/banner.png" alt="FOLIO — For Our Logical Ideas &amp; Originality" width="100%"></a>
 </h1>
 
 <p align="center">
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#codex로-한-번에-설치하기">연구 준비</a> →
+  <a href="#한-번에-설치하기">연구 준비</a> →
   <a href="#연구-진행하기">문헌 조사와 설계</a> →
   <a href="#실행과-분석">실행과 분석</a> →
   <a href="#원고-작성과-출력">집필</a> →
@@ -21,9 +21,9 @@ FOLIO는 **연구 스킬 8개, 논문 검색과 Zotero MCP, PDF 검토실**을 �
 2. **FOLIO 검토실**에서 내보낸 리뷰를 대화에 첨부해 원고 수정을 요청합니다.
 3. **Git**으로 원고와 심사 이력을 관리하고, 최종 프로젝트는 **Overleaf**에서 공유합니다.
 
-**[Codex로 설치](#codex로-한-번에-설치하기)** · [직접 설치](#첫-프로젝트-만들기) · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [저널·학회 양식](#저널과-학회-양식-지원) · [스킬 가이드](skills/README.md)
+**[한 번에 설치](#한-번에-설치하기)** · [직접 설치](#첫-프로젝트-만들기) · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [저널·학회 양식](#저널과-학회-양식-지원) · [스킬 가이드](skills/README.md)
 
-## Codex로 한 번에 설치하기
+## 한 번에 설치하기
 
 **1. 저장소는 직접 복제하세요.** 터미널에서 한 번 실행합니다.
 
@@ -32,10 +32,10 @@ git clone https://github.com/hyuki0003/FOLIO.git
 cd FOLIO
 ```
 
-**2. 복제한 폴더에서 Codex를 열고 아래 문단을 붙여 넣으세요.** Claude Code를 쓴다면 `Codex`를 `Claude Code`로 바꾸세요.
+**2. 복제한 폴더를 Codex 또는 Claude Code에서 열고 아래 문단을 그대로 붙여 넣으세요.**
 
 ```text
-README의 ‘첫 프로젝트 만들기’에 따라 이 저장소에 Codex용 FOLIO를 설정해 줘.
+README의 ‘첫 프로젝트 만들기’에 따라 지금 사용 중인 앱에 맞게 FOLIO를 설정해 줘.
 현재 폴더 바로 아래에 papers/를 만들고 연구 스킬 8개를 설치·점검해 줘.
 논문 검색과 Zotero MCP를 이 프로젝트에만 등록해 줘.
 두 서버의 연결 상태를 확인하고 내가 해야 할 승인이나 인증 절차를 알려 줘.
@@ -47,7 +47,7 @@ README의 ‘첫 프로젝트 만들기’에 따라 이 저장소에 Codex용 F
 
 ## 첫 프로젝트 만들기
 
-위 요청으로 설정을 마쳤다면 이 단계는 건너뛰세요. 직접 설치할 때는 Python 3.10 이상과 Node.js 24를 준비하고, 복제한 저장소 루트에서 사용하는 도구에 맞는 명령 하나를 실행하세요.
+위 요청으로 설정을 마쳤다면 이 단계는 건너뛰세요. 직접 설치할 때는 Python 3.10 이상과 Node.js 24를 준비하고, 복제한 저장소 루트에서 사용 중인 앱의 명령을 실행하세요. 두 앱을 함께 쓴다면 같은 폴더에서 각 명령을 한 번씩 실행하세요.
 
 ### Codex
 
@@ -61,6 +61,8 @@ python3 -B skills/portable.py setup --client codex --with-mcp
 python3 -B skills/portable.py setup --client claude --with-mcp
 ```
 
+**두 앱은 `skills/`의 연구 스킬 8개와 `papers/`, Folio Space를 공유합니다.** 예를 들어 Codex에서 문헌 조사를 마친 뒤 Claude Code에서 같은 논문 ID로 집필을 이어갈 수 있습니다. [앱별 호출 방법](skills/README.md)
+
 설치 결과에서 연구 스킬 8개의 `OK`, 논문 검색 도구 5개, Zotero 도구 6개와 Folio Space 주소(`review/index.local.html`)를 확인하세요. 앱에서 서버가 보이지 않으면 [MCP 연결 확인과 계정 설정](skills/README.md#문헌-검색과-zotero-mcp)을 참고하세요.
 
 MCP 등록을 건너뛰려면 `--with-mcp`를 빼세요. [PDF 출력 등에 필요한 도구](skills/README.md#단계별-준비물)는 해당 기능을 쓸 때 준비해도 됩니다.
@@ -68,10 +70,14 @@ MCP 등록을 건너뛰려면 `--with-mcp`를 빼세요. [PDF 출력 등에 필�
 <details>
 <summary><strong>기존 프로젝트에 연구 스킬만 추가하기</strong></summary>
 
-기존 프로젝트의 경로를 지정해 필요한 스킬만 설치할 수 있습니다. 아래 예시는 독립 심사 스킬을 추가합니다.
+기존 프로젝트의 경로를 지정해 필요한 스킬만 설치할 수 있습니다. 아래에서 사용하는 앱의 명령을 골라 독립 심사 스킬을 추가하세요.
 
 ```sh
 python3 -B skills/portable.py install /path/to/project --client codex --only paper-review
+```
+
+```sh
+python3 -B skills/portable.py install /path/to/project --client claude --only paper-review
 ```
 
 전체 스킬이 필요하면 `--only paper-review`를 빼고, 오프라인 검토실 파일도 필요하면 `--with-reader`를 추가하세요. 설치기는 같은 파일을 건너뛰고 내용이 다른 파일은 덮어쓰지 않습니다. [설치 옵션 보기](skills/README.md#기존-프로젝트에-설치하기)
@@ -88,10 +94,10 @@ papers/
 └── second-study/
 ```
 
-ID는 영문 소문자와 숫자를 쓰고 단어를 하이픈으로 구분하세요. 다음 예시는 `my-study` 한 편만 시작합니다. Claude Code에서는 `$research-setup` 대신 `/research-setup`을 사용하세요.
+ID는 영문 소문자와 숫자를 쓰고 단어를 하이픈으로 구분하세요. 아래 요청문은 두 앱에서 그대로 쓸 수 있습니다. 스킬을 직접 호출하려면 Codex에서는 `$research-setup`, Claude Code에서는 `/research-setup`을 입력하세요. [스킬별 호출 방법](skills/README.md)
 
 ```text
-$research-setup my-study라는 새 논문을 시작해 줘.
+research-setup 스킬로 my-study라는 새 논문을 시작해 줘.
 총 학습 시간이 같다면 나눠서 공부한 사람이 한 번에 공부한 사람보다
 일주일 뒤에 더 많이 기억할까?
 첨부한 논문에서 총 학습 시간과 기억력 측정 시점을 대조해 줘.
@@ -99,10 +105,10 @@ $research-setup my-study라는 새 논문을 시작해 줘.
 연구 질문과 표는 논문 폴더에 남기고, 아직 본문은 쓰지 마.
 ```
 
-**다음 대화에서 이어가기** · 같은 ID로 [연구 기록](skills/research-setup/references/workflow.md)을 읽고 이어서 작업할 수 있습니다.
+**다음 대화에서 이어가기** · 앱을 바꾸더라도 같은 폴더와 ID로 [연구 기록](skills/research-setup/references/workflow.md)을 읽고 이어서 작업할 수 있습니다.
 
 ```text
-$research-setup my-study의 README.md와 review-notes.md를 읽고,
+research-setup 스킬로 my-study의 README.md와 review-notes.md를 읽고,
 지난번에 비교를 보류한 논문부터 다시 확인해 줘.
 ```
 
@@ -122,7 +128,7 @@ $research-setup my-study의 README.md와 review-notes.md를 읽고,
 
 ## 연구 진행하기
 
-먼저 `$research-integrations`로 각 주장을 뒷받침하는 원문 절과 표를 찾습니다. `$research-planning`으로 [연구 계획](skills/research-planning/references/protocol.md)을 세우고, 연구자가 비교 조건과 분석 방법을 검토한 뒤 확정합니다.
+먼저 `research-integrations`로 각 주장을 뒷받침하는 원문 절과 표를 찾습니다. `research-planning`으로 [연구 계획](skills/research-planning/references/protocol.md)을 세우고, 연구자가 비교 조건과 분석 방법을 검토한 뒤 확정합니다.
 
 예를 들어 한 연구는 학습 직후, 다른 연구는 일주일 뒤에 기억력을 측정했다면 두 점수를 같은 결과로 묶기 어렵습니다. **측정 시점을 선정 기준에 포함하면** 어떤 연구를 왜 결과표에서 제외했는지 본문에서도 설명할 수 있습니다.
 
@@ -156,7 +162,7 @@ flowchart TD
 | 사후 분석 · `retrospective` | 이미 확인한 결과와 선택 기준 | 실험을 다시 돌리지 않고 기존 실행 기록을 가져오거나 [실행별 CSV](skills/research-analysis/references/evidence.md)를 사용합니다. |
 | 새 실험 · `experiment` | 가설, 반증 조건, 비교군과 예산 | 확정한 계획에 따라 요청한 명령을 실행하고 성공과 실패를 포함한 실행 기록을 남깁니다. |
 
-`$research-execution`은 기존 실행 기록을 가져오거나 새 실험을 수행합니다. 세 유형 모두 `$research-analysis`로 근거를 대조합니다. **문헌에서 가져온 값은 원문 표에, 직접 측정한 값은 실행 ID에** 연결합니다. 비교표와 분석 보고서를 확인하면 [원고 작성](#원고-작성과-출력)으로 넘어갑니다.
+`research-execution`은 기존 실행 기록을 가져오거나 새 실험을 수행합니다. 세 유형 모두 `research-analysis`로 근거를 대조합니다. **문헌에서 가져온 값은 원문 표에, 직접 측정한 값은 실행 ID에** 연결합니다. 비교표와 분석 보고서를 확인하면 [원고 작성](#원고-작성과-출력)으로 넘어갑니다.
 
 <details>
 <summary><strong>문헌 조사부터 분석까지 단계별 요청문 보기</strong></summary>
@@ -164,28 +170,28 @@ flowchart TD
 **문헌 조사**
 
 ```text
-$research-integrations my-study의 질문에 맞는 문헌을 선별해 줘.
+research-integrations 스킬로 my-study의 질문에 맞는 문헌을 선별해 줘.
 포함한 논문은 주장별로 원문 위치를 적고, 제외한 논문은 이유를 기록해 줘.
 ```
 
 **논문을 재현할 때**
 
 ```text
-$paper-reproduction 원문과 공식 코드의 실험 조건을 대조해 줘.
+paper-reproduction 스킬로 원문과 공식 코드의 실험 조건을 대조해 줘.
 논문에 없거나 서로 다른 설정은 적용 전에 선택지와 영향을 알려 줘.
 ```
 
 **계획 수립**
 
 ```text
-$research-planning my-study의 연구 질문과 자료에 맞는 계획을 작성해 줘.
+research-planning 스킬로 my-study의 연구 질문과 자료에 맞는 계획을 작성해 줘.
 비교 기준과 분석 방법을 정리하고, 내가 검토한 뒤 계획을 확정해 줘.
 ```
 
 **실험을 실행하거나 기존 기록을 가져올 때**
 
 ```text
-$research-execution 확정한 계획과 설정을 대조해 줘.
+research-execution 스킬로 확정한 계획과 설정을 대조해 줘.
 새 실험은 내가 지정한 명령만 실행하고, 이미 수행한 실험은 원본 기록을 가져와 줘.
 실패한 시도도 실행 ID별로 남겨 줘.
 ```
@@ -193,7 +199,7 @@ $research-execution 확정한 계획과 설정을 대조해 줘.
 **결과 분석**
 
 ```text
-$research-analysis my-study의 확정된 계획에 따라 문헌과 자체 결과를 대조해 줘.
+research-analysis 스킬로 my-study의 확정된 계획에 따라 문헌과 자체 결과를 대조해 줘.
 조건이 달라 직접 비교할 수 없는 값은 구분하고 각 주장의 근거와 한계를 기록해 줘.
 ```
 
@@ -222,10 +228,10 @@ $research-analysis my-study의 확정된 계획에 따라 문헌과 자체 결�
 
 ## 원고 작성과 출력
 
-연구 질문, 문헌 근거표와 분석 보고서를 같은 논문 폴더에 두고 `$paper-writing`에 집필을 요청합니다. 투고할 저널이나 학회의 템플릿과 작성 지침이 있으면 함께 첨부하세요.
+연구 질문, 문헌 근거표와 분석 보고서를 같은 논문 폴더에 두고 `paper-writing`에 집필을 요청합니다. 투고할 저널이나 학회의 템플릿과 작성 지침이 있으면 함께 첨부하세요.
 
 ```text
-$paper-writing my-study의 근거표와 분석 보고서로 영문 원고를 작성해 줘.
+paper-writing 스킬로 my-study의 근거표와 분석 보고서로 영문 원고를 작성해 줘.
 서론에 선행연구가 남긴 질문을 밝히고, 결과에서 그 질문에 답해 줘.
 학습 직후와 일주일 뒤의 점수를 나눠 표로 만들고 각 수치에 출처를 달아 줘.
 자체 실험이 있으면 문헌값과 구분하고, 근거가 부족한 주장은 review-notes.md에 남겨 줘.
@@ -234,10 +240,10 @@ $paper-writing my-study의 근거표와 분석 보고서로 영문 원고를 작
 
 출력물은 `papers/my-study/exports/`에 있습니다. **`preview.pdf`**로 페이지와 인용을 확인하고 **`source.zip`**을 Overleaf의 새 프로젝트로 가져올 수 있습니다. GitHub에 커밋해도 기존 Overleaf 프로젝트가 자동으로 갱신되지는 않습니다. [기존 프로젝트에 반영하는 방법](tools/README.md)을 참고하세요.
 
-직접 출력하려면 저장소 루트에서 실행하세요. 기본 빌드에는 pdfLaTeX가 필요하며, 인용 처리에 BibTeX를 사용합니다. Claude Code에서는 `.agents/skills`를 `.claude/skills`로 바꾸세요.
+직접 출력하려면 저장소 루트에서 실행하세요. 기본 빌드에는 pdfLaTeX가 필요하며, 인용 처리에 BibTeX를 사용합니다.
 
 ```sh
-python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
+python3 -B skills/paper-writing/scripts/export.py papers/my-study
 ```
 
 그림이나 별도 절은 `--include`로 추가합니다. 기존 출력물을 교체할 때는 판본을 확인하고 `--replace`를 붙이세요. [빌드 옵션 보기](skills/paper-writing/references/writing.md)
@@ -303,7 +309,7 @@ node review/assemble.mjs --html review/index.local.html
 각 항목에서 **로컬 저장**을 누르세요. **지시와 리뷰 → 내보내기**에서 Markdown 또는 JSON을 저장해 대화에 첨부하세요. **내용 복사**로 요청을 바로 붙여 넣어도 됩니다.
 
 ```text
-$paper-writing 첨부한 리뷰의 원고 버전과 인용문을 my-study의 현재 원문과 대조해 줘.
+paper-writing 스킬로 첨부한 리뷰의 원고 버전과 인용문을 my-study의 현재 원문과 대조해 줘.
 위치를 확인한 요청만 반영하고, 바뀐 문장과 보류한 이유를 정리해 줘.
 PDF와 소스 ZIP을 다시 만들고 개정본을 검토할 수 있게 해 줘.
 ```
@@ -312,12 +318,12 @@ PDF와 소스 ZIP을 다시 만들고 개정본을 검토할 수 있게 해 줘.
 
 ## 독립 심사와 재심
 
-**`$paper-review`는 평가를, `$paper-writing`은 개정과 저자 답변을 담당합니다.** 심사만 요청하면 원고를 유지합니다. 검토실에서 직접 남긴 의견과 독립 심사 기록은 따로 관리합니다.
+**`paper-review`는 평가를, `paper-writing`은 개정과 저자 답변을 담당합니다.** 심사만 요청하면 원고를 유지합니다. 검토실에서 직접 남긴 의견과 독립 심사 기록은 따로 관리합니다.
 
 같은 판본의 [PDF와 원고 소스](skills/README.md#심사-스킬만-추가하기)를 준비하세요. 심사에는 서로의 대화를 볼 수 없는 네 명의 심사자 또는 네 개의 독립 세션이 필요합니다. R1은 분야 지식, R2는 연구 방법과 근거, R3는 문체와 형식, R4는 기여와 논증을 검토합니다.
 
 ```text
-$paper-review my-study의 현재 PDF와 소스로 독립 심사 1회를 진행해 줘.
+paper-review 스킬로 my-study의 현재 PDF와 소스로 독립 심사 1회를 진행해 줘.
 원고는 그대로 두고 R1부터 R4까지의 보고서와 최초 R1 수신 시각을 기록해 줘.
 ```
 
@@ -331,12 +337,12 @@ $paper-review my-study의 현재 PDF와 소스로 독립 심사 1회를 진행�
 수신 시각은 각 라운드에서 R1 원본 보고서의 마지막 저장 시각을 한국 시간으로 기록합니다. 지적을 확인한 뒤 다음과 같이 **같은 심사의 재심**을 요청할 수 있습니다.
 
 ```text
-$paper-writing my-study의 review1/round0 의견을 검토하고 개정본과 심사자별 답변을 준비해 줘.
+paper-writing 스킬로 my-study의 review1/round0 의견을 검토하고 개정본과 심사자별 답변을 준비해 줘.
 변경한 위치와 근거, 반영하지 못한 이유를 알려 줘.
 ```
 
 ```text
-$paper-review 확인한 개정본과 답변서로 review1/round1 재심을 진행해 줘.
+paper-review 스킬로 확인한 개정본과 답변서로 review1/round1 재심을 진행해 줘.
 각 심사자가 자신의 이전 지적과 답변을 대조하고 남은 쟁점을 기록해 줘.
 ```
 

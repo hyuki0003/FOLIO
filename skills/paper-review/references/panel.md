@@ -23,10 +23,10 @@
 
 ## 배포와 검증
 
-Python 3.10 이상을 사용한다. `skill`은 이 스킬의 `SKILL.md`가 있는 폴더이고 `paper`는 한 논문의 폴더다. 아래 예시는 Folio 루트에서 실행한다. 설치 위치와 원고 ID를 실제 경로로 바꾼다. Claude Code는 `.claude/skills/paper-review`를 사용한다.
+Python 3.10 이상을 사용한다. Folio 저장소에서는 두 클라이언트 모두 루트에서 아래 명령을 실행한다. 스킬만 설치했다면 대상 프로젝트 루트에서 `skill`을 실제 `SKILL.md`가 있는 폴더로 바꾼다. 기본 설치 경로는 Codex의 `.agents/skills/paper-review`, Claude Code의 `.claude/skills/paper-review`다. `paper`에는 심사할 논문의 폴더를 지정한다.
 
 ```sh
-skill="$PWD/.agents/skills/paper-review"
+skill="$PWD/skills/paper-review"
 paper="$PWD/papers/my-study"
 request="$paper/review1"
 tool="$skill/scripts/review_round.py"
@@ -35,8 +35,21 @@ packets=$(python3 -B "$tool" prepare "$request" 0)
 
 - `prepare`는 새 비공개 임시 폴더 경로만 출력한다. 성공한 경우에만 그 경로를 쓴다. `main.tex`, `references.bib`, `exports/preview.pdf`와 공통 안내문을 복사한다. 추가 입력이 있다면 저자가 준비한 `exports/source.zip`에 필요한 파일이 모두 있는지 확인한다. 자료가 부족하면 누락된 입력을 알리고, 심사만 요청한 원고를 임의로 다시 빌드하지 않는다. ZIP이 있으면 경로와 로컬 파일의 내용을 대조한다. PDF와 소스가 같은 판본인지는 배포 전에 직접 확인한다.
 - 원고 저장소에 일치하는 커밋이 있으면 `prepare "$request" 0 --commit "$sha"`로 실행한다. Git으로 전체 40자리 SHA의 소스와 PDF를 대조한다. 미커밋 원고는 옵션을 생략하고 가능한 경우 기준판 대비 변경 내역을 회차별로 보관한다.
-- 심사자 네 명을 새 대화에서 독립적으로 실행한다. Codex에서는 `fork_turns="none"`을 사용한다. [개별 심사 요청문](reviewer.md)의 변수에 해당 역할, 라운드, 추가 관점과 본인의 `"$packets/R1"` 같은 경로만 넣어 전달한다. 이 문서, 상위 폴더나 `assignment.json`을 공유하지 않는다. 같은 사용자 계정의 폴더만으로 접근 권한이 분리되지는 않는다. 가능하면 각 작업 공간에 해당 폴더만 제공한다.
+
+### 심사자별 독립 실행
+
+매 회차 R1~R4를 각각 새 대화에서 시작한다. 두 클라이언트 모두 같은 회차의 네 명에게 동일한 판본과 공통 안내문을 제공하고, 같은 점검표와 판정 기준, 기록 절차를 적용한다.
+
+| 클라이언트 | 심사자 한 명을 시작하는 방법 |
+|---|---|
+| Codex | `fork_turns="none"`으로 새 하위 에이전트를 호출한다. |
+| Claude Code | `Agent` 도구로 [상위 대화를 상속하지 않는 새 하위 에이전트](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup)를 호출한다. |
+
+- 저자나 심사자의 기존 대화를 복제(fork)하거나 재개(resume)하지 않는다. 프로젝트 지침이나 자동으로 불러오는 메모·Git 상태 등에서 저자 정보나 다른 심사 내용이 노출되는지도 확인한다. 하위 에이전트로 분리하기 어려우면 심사자마다 별도의 빈 세션을 열고 해당 자료 폴더만 제공한다. 같은 계정에서 폴더를 나누는 것만으로 접근 권한이 분리되지는 않는다.
+- [개별 심사 요청문](reviewer.md)에 본인의 심사자 ID, 역할, 회차, 추가 관점과 `"$packets/R1"` 같은 본인 폴더 경로만 채워 전달한다. 심사 자료는 그 폴더의 `manuscript/`와 `guidelines_for_reviewers.md`로 한정한다. 재심에만 본인의 직전 보고서 `previous_report.md`와 개별 답변 `response.md`를 추가한다. 이 문서, 상위 폴더, `assignment.json`, 저자 메모, 종합 답변과 다른 심사자의 자료는 공유하지 않는다.
 - 각자 자기 폴더의 `report.md`에 원문을 남긴다. 파일을 쓸 수 없다면 받은 답변 전문을 해당 파일에 그대로 저장한다. 독립 실행이 불가능하면 제한을 밝히고 한 명의 평가를 네 개로 세지 않는다.
+
+### 보고서 검증과 취합
 
 ```sh
 python3 -B "$tool" verify "$packets"

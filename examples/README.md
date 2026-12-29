@@ -14,20 +14,20 @@ FOLIO에서는 **Codex와 Claude Code 모두** IEEE와 Elsevier를 비롯한 여
 
 ## 내 원고에 적용하기
 
-[FOLIO 작업 폴더](../README.md#codex로-한-번에-설치하기)에서 원고와 투고처의 템플릿 ZIP, 최신 작성 지침을 첨부하세요. 두 예시 모두 Codex에서는 `$paper-writing`으로, Claude Code에서는 `/paper-writing`으로 시작하면 됩니다.
+[FOLIO 작업 폴더](../README.md#한-번에-설치하기)에서 원고와 투고처의 템플릿 ZIP, 최신 작성 지침을 첨부하세요. 아래 요청문은 Codex와 Claude Code에서 그대로 사용할 수 있습니다.
 
-### Codex에서 IEEE 양식 요청하기
+### IEEE 양식 요청하기
 
 ```text
-$paper-writing my-study를 첨부한 IEEE Transactions on Signal Processing 양식에 맞춰 줘.
+paper-writing 스킬로 my-study를 첨부한 IEEE Transactions on Signal Processing 양식에 맞춰 줘.
 본문과 연구 결과는 유지하고 표와 그림을 2단 지면에 맞게 배치해 줘.
 인용과 참고문헌을 확인한 뒤 검토용 PDF와 Overleaf용 소스 ZIP을 만들어 줘.
 ```
 
-### Claude Code에서 Elsevier 양식 요청하기
+### Elsevier 양식 요청하기
 
 ```text
-/paper-writing my-study의 원본은 보존하고 Elsevier의 Signal Processing 심사용 원고를 만들어 줘.
+paper-writing 스킬로 my-study의 원본은 보존하고 Elsevier의 Signal Processing 심사용 원고를 만들어 줘.
 첨부한 템플릿에 맞춰 1단으로 정리하고 투고 지침에 맞는 하이라이트를 별도 파일로 작성해 줘.
 검토용 PDF와 Overleaf용 소스 ZIP도 만들어 줘.
 ```

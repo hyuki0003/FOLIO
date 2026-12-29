@@ -5,8 +5,8 @@ import hashlib
 import io
 import json
 import math
-from pathlib import Path
 import re
+from pathlib import Path
 
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}")
 VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}")
@@ -135,28 +135,28 @@ def local_runs(folder, plan, fingerprint, hashes):
     runs = safe(folder / ".runs")
     if not runs.exists():
         return
+
+    def load(directory, name):
+        key = f"{directory.name}/{name}.json"
+        return parse(read(directory / (name + ".json"), key, hashes))
+
     for run in sorted(runs.iterdir()):
         require(ID.fullmatch(run.name) and safe(run).is_dir(), "Unexpected entry in .runs.")
-
-        def load(name):
-            key = f"{run.name}/{name}.json"
-            return parse(read(run / (name + ".json"), key, hashes))
-
         record, metrics, error = {}, {}, ""
         try:
-            record = load("record")
-            status = load("status")
+            record = load(run, "record")
+            status = load(run, "status")
             require(record.get("run_id") == status.get("exp_id") == run.name
                     and record.get("plan_sha256") == fingerprint, "Foreign run.")
             source = record.get("source")
-            require(source in ("local", "codex", "seed-json"), "Unknown run source.")
+            require(source in ("local", "run-dir", "seed-json"), "Unknown run source.")
             require(plan["kind"] != "retrospective" or source != "local", "Unexpected local run.")
             record.update(state=status.get("state"), exit_code=status.get("exit_code"))
             if source == "seed-json":
                 require(status.get("exit_code_source") == "reader_verdict" and record.get("verdict") == "PASS"
                         and status.get("exit_code") is None, "Unconfirmed reader verdict.")
             if record["state"] == "completed":
-                values = load("metrics")
+                values = load(run, "metrics")
                 require(record.get("metrics_sha256") == hashes[run.name + "/metrics.json"], "Metrics changed.")
                 metrics = {name: (value, plan["metrics"][name]["unit"], "")
                            for name, value in values.items() if name in plan["metrics"]}

@@ -45,7 +45,8 @@ python3 -B "$skill/scripts/run.py" import "$plan" --id EXP-002 \
   --method new --seed 1 --source saved/EXP-002 --metadata saved/metadata.json
 ```
 
-- Codex에서는 개별 실행의 `status.json`과 가능한 경우 `metrics.json`이 있는 디렉터리를 지정한다. 원래 상태와 종료 코드를 보존한다. 가져오기 성공은 등록이 끝났다는 뜻이다. 실패한 실행도 기록에 남긴다.
+- Codex와 Claude Code 모두 개별 실행의 `status.json`과 가능한 경우 `metrics.json`이 있는 디렉터리를 `--source`로 지정한다. 이때 `record.json`의 `source`는 `run-dir`이다.
+- 디렉터리에서 가져올 때 원래 상태와 종료 코드를 보존한다. 가져오기 성공은 등록이 끝났다는 뜻이다. 실패한 실행도 기록에 남긴다.
 - 시드별 결과를 한 파일에 저장했다면 JSON 파일을 `--source`로 지정한다. 작업 ID가 확인되면 `--job-id`를 붙인다. 판정이 `PASS`이며 `records`에 해당 정수 시드가 정확히 한 번 있을 때 그 행의 계획 지표만 사용한다. `summary`는 사용하지 않는다. 판독을 마친 결과는 `completed`로 표시하되 원래 프로세스의 종료 코드는 `null`로 남긴다.
 - 원본은 읽기만 한다. `record.json`의 `artifact_sha256`은 가져온 원본별 해시이고 `metrics_sha256`은 저장한 지표 파일의 해시다. 가져온 상태는 등록 시점의 기록이다. 별도 요청 없이 실행 중인 작업을 바꾸거나 재시작하지 않는다.
 

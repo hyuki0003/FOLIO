@@ -44,11 +44,11 @@ Folio의 Markdown 또는 JSON을 받으면 원고 ID, 작성 당시 커밋, 항�
 
 ## 원고 검증과 배포
 
-명령은 프로젝트 루트에서 실행한다. `skill`은 이 스킬의 `SKILL.md`가 있는 폴더다. 예시는 Codex의 프로젝트 설치 경로다.
+Folio 저장소에서는 두 클라이언트 모두 루트에서 아래 명령을 실행한다. 스킬만 설치했다면 대상 프로젝트 루트에서 `skill`을 실제 `SKILL.md`가 있는 폴더로 바꾼다. 기본 설치 경로는 Codex의 `.agents/skills/paper-writing`, Claude Code의 `.claude/skills/paper-writing`이다. `paper`에는 검증할 논문의 폴더를 지정한다.
 
 ```sh
-skill=.agents/skills/paper-writing
-paper=papers/my-study
+skill="$PWD/skills/paper-writing"
+paper="$PWD/papers/my-study"
 python3 -B "$skill/scripts/lint_tex.py" "$paper/main.tex"
 python3 -B "$skill/scripts/export.py" "$paper"
 ```

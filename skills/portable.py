@@ -65,7 +65,8 @@ def install(target, client, reader, only=None):
         raise ValueError(f"Choose an existing project folder: {target}")
     target = target.resolve()
     folder = CLIENTS[client]
-    # In a full Folio checkout Codex already reads this very directory.
+    local_file(target, folder.parent)
+    # Both client paths in a FOLIO checkout link directly to the bundled skills.
     already_linked = (target / folder).is_symlink() and (target / folder).resolve() == ROOT
     planned = {}
     conflicts = set()

@@ -4,11 +4,11 @@ import csv
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SETUP = ROOT / "research-setup/scripts/project.py"
@@ -51,7 +51,7 @@ class ResearchWorkflow(unittest.TestCase):
 
     def cli(self, *args, success=True):
         result = subprocess.run([sys.executable, "-B", *map(str, args)], cwd=self.root,
-                                capture_output=True, encoding="utf-8", timeout=20)
+                                check=False, capture_output=True, encoding="utf-8", timeout=20)
         self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
         self.assertNotIn("Traceback", result.stderr)
         return (result.stdout if success else result.stderr).strip()
@@ -163,7 +163,9 @@ class ResearchWorkflow(unittest.TestCase):
                 self.start(f"{method}-{seed}", method, seed, value)
         self.assertIn("already used", self.start("new-1", "new", 1, 0.99, success=False))
         self.assertIn("new-1 completed 0", self.cli(EXECUTE, "status", self.plan))
-        self.assertEqual(load(self.plan / ".runs/new-1/record.json")["config_sha256"], CONFIG)
+        record = load(self.plan / ".runs/new-1/record.json")
+        self.assertEqual(record["config_sha256"], CONFIG)
+        self.assertEqual(record["source"], "local")
         self.assertEqual((self.plan / ".gitignore").read_text().strip(), "/.runs/")
         self.cli(ANALYZE, self.plan)
         self.assertIn("verified", self.cli(ANALYZE, self.plan, "--verify"))
@@ -234,8 +236,26 @@ class ResearchWorkflow(unittest.TestCase):
         self.assertEqual(load(run / "status.json")["exit_code_source"], "reader_verdict")
         self.cli(ANALYZE, self.plan)
         self.assertEqual(table(self.report / "paired.csv")[0]["flag"], "mismatch_test_size")
-        self.assertEqual({r["source"] for r in table(self.report / "runs.csv")}, {"seed-json", "codex"})
+        self.assertEqual({r["source"] for r in table(self.report / "runs.csv")}, {"seed-json", "run-dir"})
         self.assertTrue(all(b"private-command" not in p.read_bytes() for p in self.plan.rglob("*") if p.is_file()))
+
+    def test_run_directory_imports_are_paired_by_method(self):
+        self.prepare("retrospective", seeds=[1])
+        source = self.root / "source"
+        source.mkdir()
+        meta = self.root / "meta.json"
+        write_json(source / "status.json", {"state": "completed", "exit_code": 0})
+        for method, score in (("base", 0.5), ("new", 0.75)):
+            write_json(source / "metrics.json", {"score": score})
+            write_json(meta, self.metadata(method, 1))
+            self.cli(EXECUTE, "import", self.plan, "--id", method, "--method", method, "--seed", 1,
+                     "--source", source, "--metadata", meta)
+            self.assertEqual(load(self.plan / ".runs" / method / "record.json")["source"], "run-dir")
+        self.cli(ANALYZE, self.plan)
+        self.cli(ANALYZE, self.plan, "--verify")
+        self.assertEqual({r["run_id"]: r["source"] for r in table(self.report / "runs.csv")},
+                         {"base": "run-dir", "new": "run-dir"})
+        self.assertEqual(float(table(self.report / "paired.csv")[0]["delta"]), 0.25)
 
     def test_csv_coverage_and_exclusions(self):
         self.prepare("retrospective")

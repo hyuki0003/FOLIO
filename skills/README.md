@@ -17,25 +17,29 @@
 
 ## 새 프로젝트에서 바로 시작하기
 
-터미널에서 **`skills/` 폴더가 보이는 상위 폴더**를 엽니다. Python 3.10 이상과 Node.js 24를 준비하고 아래 명령을 실행하세요. Claude Code에서는 `--client claude`를 사용합니다.
+터미널에서 **`skills/` 폴더가 보이는 상위 폴더**를 엽니다. Python 3.10 이상과 Node.js 24를 준비하고 사용하는 앱에 맞는 명령을 실행하세요. 두 앱을 함께 쓸 때는 같은 폴더에서 두 명령을 각각 한 번씩 실행하세요.
 
 ```sh
 python3 -B skills/portable.py setup --client codex --with-mcp
+```
+
+```sh
+python3 -B skills/portable.py setup --client claude --with-mcp
 ```
 
 스킬 8개의 `OK`, [MCP 등록 결과](#문헌-검색과-zotero-mcp)와 Folio Space의 로컬 주소를 확인하세요. 처음 설치하면 현재 폴더 바로 아래에 빈 `papers/`가 생기고 `review/index.local.html`에서 빈 검토실을 열 수 있습니다. 설정을 다시 실행해도 기존 원고와 등록 목록은 유지됩니다. MCP 등록을 생략하려면 `--with-mcp`를 빼세요. [단계별 준비물](#단계별-준비물)
 
 ### 새 논문을 시작할 때
 
-논문 작업을 시작할 때만 같은 폴더에서 새 세션을 열고 다음처럼 요청하세요. `my-study`는 논문 ID입니다. 새 논문은 `papers/<논문 ID>/`에 각각 보관합니다. Claude Code에서는 아래 첫 단어를 `/research-setup`으로 바꿉니다.
+논문 작업을 시작할 때만 같은 폴더에서 새 세션을 열고 다음처럼 요청하세요. `my-study`는 논문 ID입니다. 새 논문은 `papers/<논문 ID>/`에 각각 보관합니다. 아래 요청문은 두 앱에서 그대로 사용할 수 있습니다.
 
 ```text
-$research-setup my-study라는 새 논문을 시작해 줘.
+research-setup 스킬로 my-study라는 새 논문을 시작해 줘.
 논문 폴더와 검색 기록, 근거표를 준비해 줘.
 기존 파일은 유지하고 외부 서비스에는 올리지 마.
 ```
 
-직접 초기화할 때는 `python3 -B .agents/skills/research-setup/scripts/project.py init my-study`를 한 번 실행합니다. 같은 ID로 만들어 둔 폴더는 그대로 보존합니다. 위 대화에서 이미 만들었다면 바로 연구를 시작하세요.
+직접 초기화할 때는 `python3 -B skills/research-setup/scripts/project.py init my-study`를 한 번 실행합니다. 같은 ID로 만들어 둔 폴더는 그대로 보존합니다. 위 대화에서 이미 만들었다면 바로 연구를 시작하세요.
 
 ## 기존 프로젝트에 설치하기
 
@@ -52,29 +56,21 @@ python3 -B skills/portable.py install "/path/to/project" --client claude
 - [Codex 프로젝트 경로](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)는 `.agents/skills/`입니다. [Claude Code 프로젝트 경로](https://code.claude.com/docs/en/skills#choose-where-skills-load)는 `.claude/skills/`입니다. 설치 후 대상 프로젝트에서 새 세션을 엽니다.
 - `--with-reader`를 추가하면 오프라인 HTML을 만드는 `review/` 파일도 복사합니다. `setup`에는 검토실 준비가 포함됩니다.
 - `install`은 선택한 스킬과 검토실 파일만 복사합니다. 이 안내서와 설치 도구는 원래 `skills/` 폴더에 남습니다. 전역 설정, 훅, MCP 권한, 원격 저장소와 원고를 바꾸지 않습니다. 동일한 설치를 반복해도 같은 파일은 건너뜁니다. 다른 버전이나 불완전한 동명 스킬이 있으면 복사 전에 중단하고 충돌 경로를 표시합니다.
-- 업데이트할 때에는 새로 받은 폴더의 파일과 프로젝트에 설치된 파일을 비교합니다. 개인 수정본은 보존하고 필요한 변경만 합칩니다. 이미 사용 중인 작업 폴더 전체를 다른 사람에게 전송하지 마세요.
-
-### 기존 환경에 연구 기능 추가하기
-
-이전 버전에서 환경 준비, 문헌 조사, 재현, 집필과 심사를 이미 쓰고 있다면 아래 세 스킬만 추가할 수 있습니다. 설치 경로를 대상 프로젝트에 맞게 바꿉니다. `--only`로 한 기능만 선택할 수도 있습니다.
-
-```sh
-for name in research-planning research-execution research-analysis; do
-  python3 -B skills/portable.py install "/path/to/project" --client codex --only "$name"
-done
-```
-
-기존 `research-setup`의 `check`는 이전 목록만 표시할 수 있습니다. 새 세션에서 세 스킬이 보이는지 확인하고, 최신 집필·심사 지침과 기존 사용자 설정은 필요한 부분만 병합하세요. 스킬마다 `SKILL.md`가 있는 폴더 전체를 유지합니다.
+- 필요한 스킬만 추가하려면 `--only research-analysis`처럼 이름을 지정하세요. 스킬마다 `SKILL.md`가 있는 폴더 전체를 유지합니다.
 
 ### 심사 스킬만 추가하기
 
-집필을 마친 원고를 평가받거나 기존 프로젝트에 심사 기능만 추가하려면 다음 명령을 실행합니다. 다른 스킬의 파일은 그대로 유지됩니다.
+집필을 마친 원고를 평가받거나 기존 프로젝트에 심사 기능만 추가하려면 다음 중 하나를 실행합니다. 다른 스킬의 파일은 그대로 유지됩니다.
 
 ```sh
 python3 -B skills/portable.py install "/path/to/project" --client codex --only paper-review
 ```
 
-Claude Code에서는 `--client claude`를 사용합니다. 설치 후 새 세션에서 `$paper-review` 또는 `/paper-review`로 호출합니다. 스킬 폴더를 직접 복사할 때는 [paper-review/](paper-review/) 전체를 프로젝트의 `.agents/skills/` 또는 `.claude/skills/` 아래에 넣으세요.
+```sh
+python3 -B skills/portable.py install "/path/to/project" --client claude --only paper-review
+```
+
+설치 후 새 세션에서 `$paper-review` 또는 `/paper-review`로 호출합니다. 스킬 폴더를 직접 복사할 때는 [paper-review/](paper-review/) 전체를 프로젝트의 `.agents/skills/` 또는 `.claude/skills/` 아래에 넣으세요.
 
 심사 자료를 준비하는 데에는 집필 스킬이 필요하지 않습니다. 원고 폴더에 `main.tex`, `references.bib`, 같은 판본의 `exports/preview.pdf`를 준비합니다. 별도 절, 그림이나 양식이 있으면 해당 파일과 그 파일을 포함한 `exports/source.zip`도 필요합니다. 저자 답변이나 개정을 함께 요청하려면 `paper-writing`도 사용할 수 있어야 합니다.
 
@@ -148,7 +144,7 @@ Codex용 기본 설정은 Zotero 인증 변수를 `zotero` 서버에만 전달�
 **문헌 조사**에서는 검색 조건과 결과를 분리합니다. 기본 문헌 검색기는 출판처 등급과 프리프린트 기준으로 후보를 거릅니다. 탐색 범위를 넓히거나 프리프린트를 포함하려면 요청에 명시하고 실제 검색 필터와 확인하지 못한 자료도 기록하세요.
 
 ```text
-$research-integrations my-study에서 정한 연구 질문과 포함 기준에 맞춰 문헌을 선별해 줘.
+research-integrations 스킬로 my-study에서 정한 연구 질문과 포함 기준에 맞춰 문헌을 선별해 줘.
 제공한 PDF부터 읽고, 검색 범위와 제외 이유를 남겨 줘.
 각 주장에 근거가 있는 표와 절을 연결하고 연구 간 비교가 어려운 조건을 표시해 줘.
 ```
@@ -156,13 +152,13 @@ $research-integrations my-study에서 정한 연구 질문과 포함 기준에 �
 `papers/my-study/evidence/search-log.md`에는 검색한 날짜·검색식·필터를, `studies.csv`에는 연구별 주장과 근거를 남깁니다. `references.bib`에는 확인한 서지 정보를 넣습니다. 로컬 PDF 한 편은 다음처럼 읽을 수 있습니다.
 
 ```sh
-python3 -B .agents/skills/research-integrations/scripts/lit_search.py read "file:/path/to/paper.pdf" --max-chars 4000
+python3 -B skills/research-integrations/scripts/lit_search.py read "file:/path/to/paper.pdf" --max-chars 4000
 ```
 
 **실험 재현이 필요한 경우**에는 설계를 확정하기 전에 원문과 공식 코드의 설정을 대조합니다. 서베이는 문헌 선정과 분석으로 이어집니다.
 
 ```text
-$paper-reproduction my-study에서 첨부한 논문의 표 2를 재현할 계획이야.
+paper-reproduction 스킬로 my-study에서 첨부한 논문의 표 2를 재현할 계획이야.
 논문·부록·공식 코드에서 확인한 설정과 미명시 항목을 구분해 줘.
 아직 정하지 않은 조건은 적용하기 전에 근거와 선택지를 알려 줘.
 ```
@@ -180,7 +176,7 @@ $paper-reproduction my-study에서 첨부한 논문의 표 2를 재현할 계획
 | 문헌만으로 답할 질문 | `survey` | 범위, 검색과 선정·종합 기준을 정하고 문헌표만 분석합니다. |
 
 ```text
-$research-planning my-study의 근거표에서 빠진 비교를 확인하고 연구 유형을 정해 줘.
+research-planning 스킬로 my-study의 근거표에서 빠진 비교를 확인하고 연구 유형을 정해 줘.
 가설과 그 가설이 틀렸다고 판단할 관찰을 구분하고, 미확정 조건을 알려 줘.
 결과를 이미 본 경우에는 사후 분석으로 명시해 줘. 아직 실험을 시작하지 마.
 ```
@@ -188,7 +184,7 @@ $research-planning my-study의 근거표에서 빠진 비교를 확인하고 연
 새 실험을 설계할 때 아래 명령으로 계획 파일을 만듭니다. [계획 필드와 검토 절차](research-planning/references/protocol.md)에 따라 생성된 `plan.json`을 채웁니다. `audit-split`은 한 그룹이 여러 분할에 걸쳐 있는지 확인하고 식별자를 출력하지 않습니다. 원자료의 내용 중복, 미래 정보 사용과 전처리 누출은 별도로 확인합니다.
 
 ```sh
-kit=.agents/skills
+kit=skills
 paper=papers/my-study
 plan="$paper/evidence/plans/HYP-001"
 python3 -B "$kit/research-planning/scripts/plan.py" init "$paper" --id HYP-001 --kind experiment
@@ -205,7 +201,7 @@ python3 -B "$kit/research-planning/scripts/plan.py" lock "$plan"
 ### 실행과 결과 등록
 
 ```text
-$research-execution my-study의 HYP-001과 제공한 코드·설정을 대조해 줘.
+research-execution 스킬로 my-study의 HYP-001과 제공한 코드·설정을 대조해 줘.
 지정한 로컬 명령을 실행하고 실패한 시도를 포함해 상태와 결과를 실행 ID별로 남겨 줘.
 기존 연구라면 원본을 유지하고 전달한 기록만 등록해 줘.
 ```
@@ -213,7 +209,7 @@ $research-execution my-study의 HYP-001과 제공한 코드·설정을 대조해
 | 사용 중인 도구 | 연결 방법 |
 |---|---|
 | 자체 학습·평가 프로그램 | `run.py start` 뒤에 `--`와 실제 명령을 붙입니다. 프로그램에서 `FOLIO_CONFIG`, `FOLIO_METHOD`, `FOLIO_SEED`를 사용하고 `FOLIO_METRICS`에 계획한 지표를 기록합니다. |
-| 기존 Codex 실험 추적 | 실행별 `status.json`과 해당 프로그램의 `metrics.json`이 있는 폴더를 `run.py import`로 읽습니다. |
+| 기존 실행 폴더 가져오기 | 실행별 `status.json`과 해당 프로그램의 `metrics.json`이 있는 폴더를 `run.py import`로 읽습니다. |
 | 시드별 결과 파일 | JSON 파일에서 `PASS`와 시드별 `records`를 확인해 `run.py import`로 읽습니다. |
 | 다른 추적 도구의 결과표 | [실행별 CSV 형식](research-analysis/references/evidence.md)에 맞춘 후 `analyze.py --runs`로 직접 읽습니다. |
 
@@ -222,7 +218,7 @@ $research-execution my-study의 HYP-001과 제공한 코드·설정을 대조해
 ### 분석에서 원고까지
 
 ```text
-$research-analysis my-study의 HYP-001을 분석해 줘.
+research-analysis 스킬로 my-study의 HYP-001을 분석해 줘.
 직접 수행한 결과, 재현한 결과, 문헌에 나온 수치를 구분하고 실패와 결측도 확인해 줘.
 근거표에서 비교 가능한 범위와 한계를 정리하고 원고에 들어갈 주장별 출처를 남겨 줘.
 ```
@@ -257,18 +253,18 @@ papers/my-study/
 **집필과 수정**은 검증한 근거표와 결과를 바탕으로 진행합니다.
 
 ```text
-$paper-writing my-study의 HYP-001, analysis-1과 원문 근거를 바탕으로 영어 원고를 작성해 줘.
+paper-writing 스킬로 my-study의 HYP-001, analysis-1과 원문 근거를 바탕으로 영어 원고를 작성해 줘.
 서론은 문헌이 남긴 질문을 밝히고, 방법과 결과는 우리가 확인한 범위로 한정해 줘.
 논의에서 이번 관찰과 문헌의 일치·차이, 반례와 대안 설명을 다뤄 줘.
 원문과 맞지 않는 주장은 제외하고 확인하지 못한 내용은 review-notes.md에 남겨 줘.
 표·그림·인용을 확인하고 PDF와 Overleaf용 ZIP을 만들어 줘. 심사는 나중에 요청할게.
 ```
 
-기본 원고는 다음 명령으로도 검사하고 출력할 수 있습니다. Claude Code에만 설치했다면 `.agents/skills`를 `.claude/skills`로 바꿉니다.
+FOLIO 저장소 루트에서 다음 명령으로 기본 원고를 검사하고 출력할 수 있습니다.
 
 ```sh
 paper=papers/my-study
-skill=.agents/skills/paper-writing
+skill=skills/paper-writing
 python3 -B "$skill/scripts/lint_tex.py" "$paper/main.tex"
 python3 -B "$skill/scripts/export.py" "$paper"
 ```
@@ -300,12 +296,12 @@ node review/assemble.mjs --html review/index.local.html
 ```
 
 4. `review/index.local.html`을 열거나 새로고침합니다. **부분 지시**로 삽입점을 고르거나 문단을 드래그해 **리뷰 남기기**를 선택합니다. 저장한 뒤 **지시와 리뷰 → 내보내기**에서 Markdown 또는 JSON을 받습니다. 의견은 이 브라우저에 저장되므로 파일을 넘기기 전에 내보내세요.
-5. 내보낸 파일을 대화에 첨부하고 “`$paper-writing my-study의 원문과 버전을 확인하고 첨부한 수정 지시를 반영해 줘. 수정 위치와 보류 사유를 알려 줘.`”라고 요청합니다. 수정본을 확인한 뒤 반영된 의견을 해당 브라우저에서 지웁니다.
+5. 내보낸 파일을 대화에 첨부하고 “paper-writing 스킬로 my-study의 원문과 버전을 확인하고 첨부한 수정 지시를 반영해 줘. 수정 위치와 보류 사유를 알려 줘.”라고 요청합니다. 수정본을 확인한 뒤 반영된 의견을 해당 브라우저에서 지웁니다.
 
 ## 독립 심사와 재심
 
 ```text
-$paper-review my-study의 현재 PDF와 소스로 독립 심사만 진행해 줘.
+paper-review 스킬로 my-study의 현재 PDF와 소스로 독립 심사만 진행해 줘.
 R1부터 R4까지 맥락을 나누고 각 보고서와 점수, R1 수신 일시를 기록해 줘.
 본문과 기존 심사 이력은 보존해 줘.
 ```
@@ -313,12 +309,12 @@ R1부터 R4까지 맥락을 나누고 각 보고서와 점수, R1 수신 일시�
 **평가만 요청하면 원고를 유지합니다.** R1은 분야 지식, R2는 방법과 근거, R3는 문체와 형식, R4는 기여와 논증을 검토합니다. 첫 평가가 끝난 뒤 개정과 재심을 따로 요청할 수 있습니다.
 
 ```text
-$paper-writing my-study의 review1/round0 지적을 반영해 원고를 고쳐 줘.
+paper-writing 스킬로 my-study의 review1/round0 지적을 반영해 원고를 고쳐 줘.
 review1/round1에 심사자별 답변과 종합 답변을 준비해 줘. 이번에는 개정까지만 진행해 줘.
 ```
 
 ```text
-$paper-review my-study의 개정본과 답변서를 확인하고 review1/round1 재심을 진행해 줘.
+paper-review 스킬로 my-study의 개정본과 답변서를 확인하고 review1/round1 재심을 진행해 줘.
 각 심사자에게는 본인의 이전 보고서와 해당 답변만 추가로 전달해 줘.
 ```
 
@@ -328,7 +324,7 @@ $paper-review my-study의 개정본과 답변서를 확인하고 review1/round1 
 
 ## 유지관리
 
-Folio 저장소에서 스킬을 수정할 때는 이 폴더의 원본을 편집하세요. 저장소 루트의 `.agents/skills`는 이 폴더를 가리키는 심볼릭 링크입니다. 링크가 지원되지 않는 환경에서도 위 설치 명령으로 별도 프로젝트에 일반 파일을 복사할 수 있습니다.
+FOLIO를 복제하면 `.agents/skills`와 `.claude/skills`가 모두 `skills/`를 가리킵니다. 스킬을 수정할 때는 `skills/`의 원본만 편집하면 두 앱에 함께 반영됩니다. 심볼릭 링크를 지원하지 않는 환경에서는 [별도 프로젝트에 스킬을 복사](#기존-프로젝트에-설치하기)할 수 있습니다.
 
 새 리소스를 추가하면 [복사 목록](portable.py)도 갱신합니다. 오프라인 검토실은 저장소 루트의 `review/`에서 목록에 있는 파일만 `skills/review/`로 복사해 관리합니다. 저장소 루트에서 다음 명령으로 설치, 공유 범위, 검토실 파일 일치 여부와 심사 절차를 검사할 수 있습니다.
 
