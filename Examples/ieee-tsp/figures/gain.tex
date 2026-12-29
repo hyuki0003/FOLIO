@@ -1,0 +1,27 @@
+% Magnitude response at a sampling rate of 1000 Hz. The value at zero is
+% the continuous limit. Line patterns distinguish the curves in grayscale.
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\linewidth, height=0.53\linewidth,
+    xmin=0, xmax=100, ymin=0, ymax=1.04,
+    xtick={0,10,25,50,75,100}, ytick={0,0.25,0.5,0.75,1},
+    xlabel={Frequency (Hz)}, ylabel={Amplitude gain},
+    tick label style={font=\footnotesize}, label style={font=\footnotesize},
+    axis lines=left, axis line style={black!75}, tick align=outside,
+    grid=major, grid style={black!12},
+    legend pos=north east, legend cell align=left,
+    legend style={draw=none,fill=white,font=\footnotesize},
+    domain=0:100, samples=201, no marks,
+    % PGF trigonometric functions take degrees. 180 / 1000 = 0.18.
+    declare function={
+        gain(\m,\f)=(\f==0 ? 1 : abs(sin(0.18*\m*\f)/(\m*max(sin(0.18*\f),0.00001))));
+    }
+]
+\addplot[black!85, densely dotted, line width=1.05pt] {gain(10,x)};
+\addlegendentry{10 samples}
+\addplot[teal!80!black, solid, line width=1.2pt] {gain(20,x)};
+\addlegendentry{20 samples}
+\addplot[orange!75!black, dashed, line width=1.05pt] {gain(40,x)};
+\addlegendentry{40 samples}
+\end{axis}
+\end{tikzpicture}

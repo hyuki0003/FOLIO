@@ -1,0 +1,129 @@
+% FOLIO formatting example for Signal Processing (Elsevier).
+% All numerical results are calculated. This is a sample manuscript.
+\documentclass[preprint,review,12pt,nopreprintline]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\pdfinfo{
+  /Title (Choosing a Moving Average to Reject a 50 Hz Tone)
+  /Author (FOLIO)
+  /Subject (Typesetting example for Signal Processing (Elsevier))
+}
+
+\begin{document}
+\begin{frontmatter}
+\title{Choosing a Moving Average to Reject a 50 Hz Tone}
+\author{FOLIO Template Example}
+
+\begin{abstract}
+A moving average cancels a steady tone when its window spans a whole
+number of cycles. Several windows can meet that condition, yet they
+preserve different fractions of a slower oscillation. We consider a
+10~Hz component and a 50~Hz disturbance sampled at 1000 samples per
+second. We compare three causal averages by evaluating their frequency
+responses at the two frequencies and at small offsets from the disturbance.
+The shortest window, ten samples, passes nearly two thirds of the
+disturbance amplitude. Windows of 20 and 40 samples both cancel the
+disturbance. The 20-sample window retains 93.6\% of the desired amplitude
+and introduces 9.5 milliseconds of delay. The 40-sample window retains
+75.7\% and introduces 19.5 milliseconds of delay. A shift of one hertz
+in either direction leaves about 2\% of the disturbance amplitude with
+either window. For this pair of frequencies, averaging over a second
+cycle costs ten milliseconds of delay with little change in rejection
+near the target frequency.
+\end{abstract}
+
+\begin{keyword}
+Digital filters \sep Group delay \sep Moving average
+\end{keyword}
+\end{frontmatter}
+
+\section{Window selection}
+A 50~Hz tone interferes with a 10~Hz signal. Should the
+averaging window span one cycle of the tone or two?
+
+Window length determines the zeros of a moving
+average~\cite{golestan2014}. We compare three windows by
+calculating the response of each filter directly from its
+coefficients. All values in this example are analytical.
+
+\section{Gain and delay}
+At a sampling rate of $f_s=1000$~Hz, a causal average of $M$
+samples gives
+\begin{equation}
+  y[n]=\frac{1}{M}\sum_{k=0}^{M-1}x[n-k].
+  \label{eq:mean}
+\end{equation}
+For a complex sinusoid at frequency $f$, the sum in
+(\ref{eq:mean}) is a geometric series. Its magnitude gives
+the ratio of output to input amplitude,
+\begin{equation}
+  G_M(f)=\left|\frac{\sin(\pi M f/f_s)}
+                      {M\sin(\pi f/f_s)}\right|.
+  \label{eq:gain}
+\end{equation}
+The limiting gain at zero frequency is one. The coefficients
+are symmetric about sample $(M-1)/2$. Away from the zeros,
+the group delay is \mbox{$(M-1)/(2f_s)$} seconds~\cite{smith2007}.
+
+\begin{figure}[!t]
+  \centering
+  \input{figures/gain.tex}\par
+  \caption{Calculated gain at 1000 samples per second.
+  The 20- and 40-sample averages share a zero at 50~Hz.
+  Only the latter has a zero at 25~Hz.}
+  \label{fig:gain}
+\end{figure}
+
+\section{One cycle or two}
+At 50~Hz, one cycle spans 20 samples. Each sample of the tone
+has a partner of opposite sign ten samples later. A window of
+20 samples contains ten such pairs. A window of 40 contains
+twice as many. A ten-sample window covers only half a cycle.
+
+\begin{table}[!t]
+  \caption{Gain and group delay at 1000 samples per second}
+  \label{tab:windows}
+  \smallskip
+  \centering
+  \begin{tabular}{@{}rrrr@{}}
+    \toprule
+    Samples & Gain at 10~Hz & Gain at 50~Hz & Delay (ms) \\
+    \midrule
+    10 & 0.984 & 0.639 &  4.5 \\
+    20 & 0.936 & 0     &  9.5 \\
+    40 & 0.757 & 0     & 19.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Doubling the window from 20 to 40 samples moves the first
+zero from 50 to 25~Hz (Fig.~\ref{fig:gain}). The 10~Hz
+oscillation then lies farther down the main lobe. Its gain
+falls from 0.936 to 0.757 (Table~\ref{tab:windows}), a loss
+of 17.9 percentage points of the original amplitude.
+
+\section{Sensitivity to frequency offsets}
+A 40-sample average combines two 20-sample averages spaced
+20 samples apart. The longer window therefore multiplies
+$G_{20}(f)$ by $|\cos(20\pi f/f_s)|$. At 49 and 51~Hz, this
+factor is 0.998 to three decimal places.
+
+At those frequencies, (\ref{eq:gain}) gives gains of 0.0205 and
+0.0197 for the 20-sample window. The 40-sample window gives
+0.0204 and 0.0196, respectively. Each calculation assumes a
+fixed frequency over the entire window. A tone that drifts
+within the window would require a separate analysis.
+
+\section{Conclusion}
+The 20-sample average cancels the 50~Hz tone while preserving
+more of the 10~Hz oscillation than the 40-sample average.
+A second disturbance at 25~Hz would change the choice.
+Only the longest window cancels both tones.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

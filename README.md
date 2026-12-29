@@ -21,7 +21,7 @@ FOLIO는 **연구 스킬 8개와 PDF 검토실**을 제공합니다. 선행연�
 2. **FOLIO 검토실**에서 내보낸 리뷰를 대화에 첨부해 원고 수정을 요청합니다.
 3. **Git**으로 원고와 심사 이력을 관리하고, 최종 프로젝트는 **Overleaf**에서 공유합니다.
 
-**[설치하기](#첫-프로젝트-만들기)** · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [스킬 가이드](skills/README.md)
+**[설치하기](#첫-프로젝트-만들기)** · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [저널 예시](#저널별-조판-예시) · [스킬 가이드](skills/README.md)
 
 ## 지금 가진 자료로 시작하기
 
@@ -204,7 +204,7 @@ $research-analysis my-study의 확정된 계획에 따라 문헌과 자체 결�
 
 ## 원고 작성과 출력
 
-연구 질문, 문헌 근거표와 분석 보고서를 같은 논문 폴더에 두고 `$paper-writing`에 집필을 요청합니다. 투고할 학회의 양식이 있으면 함께 첨부하세요.
+연구 질문, 문헌 근거표와 분석 보고서를 같은 논문 폴더에 두고 `$paper-writing`에 집필을 요청합니다. 투고할 저널이나 학회의 템플릿과 작성 지침이 있으면 함께 첨부하세요.
 
 ```text
 $paper-writing my-study의 근거표와 분석 보고서로 영문 원고를 작성해 줘.
@@ -223,6 +223,17 @@ python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
 ```
 
 그림이나 별도 절은 `--include`로 추가합니다. 기존 출력물을 교체할 때는 판본을 확인하고 `--replace`를 붙이세요. [빌드 옵션 보기](skills/paper-writing/references/writing.md)
+
+### 저널별 조판 예시
+
+같은 이동평균 필터 원고에 두 저널의 양식을 적용했습니다. 첫 페이지를 누르면 전체 PDF가 열립니다. 같은 그래프와 표가 IEEE에서는 1쪽, Elsevier에서는 3쪽에 있습니다.
+
+| IEEE · 2단 | Elsevier · 1단 |
+|:---:|:---:|
+| [![IEEE Transactions on Signal Processing 예시 첫 페이지](Examples/ieee-tsp/exports/first-page.png)](Examples/ieee-tsp/exports/preview.pdf) | [![Elsevier Signal Processing 예시 첫 페이지](Examples/elsevier-sp/exports/first-page.png)](Examples/elsevier-sp/exports/preview.pdf) |
+| [PDF 1쪽](Examples/ieee-tsp/exports/preview.pdf) · [ZIP](Examples/ieee-tsp/exports/source.zip?raw=true) | [PDF 4쪽](Examples/elsevier-sp/exports/preview.pdf) · [ZIP](Examples/elsevier-sp/exports/source.zip?raw=true) |
+
+[원본 보기와 Overleaf로 열기](Examples/) · [내 원고에 적용하기](Examples/README.md#내-원고에-적용하기)
 
 ## 검토실에서 수정 요청하기
 
