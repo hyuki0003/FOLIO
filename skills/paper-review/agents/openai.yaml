@@ -1,0 +1,4 @@
+interface:
+  display_name: "논문 독립 심사와 재심"
+  short_description: "독립 심사자 4명의 평가와 근거를 검증하고 재심 이력을 기록합니다"
+  default_prompt: "$paper-review 현재 원고를 수정하지 않고 독립 심사한 뒤 심사자별 보고서와 점수, R1 수신 시각을 정리해 줘."

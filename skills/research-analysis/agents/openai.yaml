@@ -1,0 +1,4 @@
+interface:
+  display_name: "실험 분석과 문헌 대조"
+  short_description: "시드별 관측값과 선행연구를 구분하고 원고에 인용할 근거를 정리합니다"
+  default_prompt: "$research-analysis 비교 가능한 실행과 빠진 근거를 확인하고, 자체 결과와 문헌 보고값을 구분해 집필 자료를 만들어 줘."

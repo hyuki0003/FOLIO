@@ -1,0 +1,4 @@
+interface:
+  display_name: "논문 재현과 실험 설계"
+  short_description: "원문과 공식 코드를 대조하고 재현에 필요한 실험 설정을 확인합니다"
+  default_prompt: "$paper-reproduction 원문과 공식 코드를 비교하고 실험 전에 결정할 설정을 정리해 줘."

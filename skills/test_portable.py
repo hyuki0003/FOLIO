@@ -1,0 +1,155 @@
+"""Exercise the files a collaborator actually receives, using a fresh home and project."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from portable import CODEX, CONTENTS, READER, ROOT
+
+
+class PortableKit(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="Folio kit ")
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.home = self.root / "home"
+        self.home.mkdir()
+        self.env = {"PATH": os.environ["PATH"], "HOME": str(self.home), "PYTHONUTF8": "1"}
+        self.project = self.root / "새 연구"
+        self.project.mkdir()
+        self.kit = self.root / "전달용" / "skills"
+        self.cli(ROOT / "portable.py", "share", self.kit)
+        self.installer = self.kit / "portable.py"
+
+    def cli(self, *args, success=True, stdin=None):
+        result = subprocess.run([sys.executable, "-B", *args], cwd=self.project, env=self.env, input=stdin,
+                                check=False, capture_output=True, encoding="utf-8", timeout=15)
+        self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+        return result.stdout if success else result.stderr
+
+    def test_shared_folder_only_contains_portable_files(self):
+        def snapshot(folder):
+            return {p.relative_to(folder): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+
+        expected = snapshot(self.kit)
+        self.assertEqual({*CONTENTS, "README.md", "portable.py", "review"}, {p.parts[0] for p in expected})
+        self.assertEqual(set(READER), {p.as_posix() for p in expected if p.parts[0] == "review"})
+        for path, data in expected.items():
+            self.assertEqual(data, (ROOT / path).read_bytes())
+            self.assertFalse((self.kit / path).is_symlink())
+        self.assertFalse(list(ROOT.rglob("*.zip")))
+        for name in ["papers/local/main.tex", "review/catalog.json", "review/library.json", ".env",
+                     "research-integrations/config.local.json", "local.key"]:
+            file = self.kit / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text("private test value", encoding="utf-8")
+        another = self.root / "another copy"
+        self.cli(self.installer, "share", another)
+        self.assertEqual(expected, snapshot(another))
+        self.cli(self.installer, "share", self.project, success=False)
+        self.assertEqual({}, snapshot(self.project))
+
+    @unittest.skipUnless((ROOT.parent / "review/README.md").is_file(), "full Folio checkout only")
+    def test_offline_reader_matches_folio_sources(self):
+        for name in READER:
+            self.assertEqual((ROOT.parent / name).read_bytes(), (self.kit / name).read_bytes(), name)
+
+    @unittest.skipUnless(os.name == "posix", "symlink behavior")
+    def test_folio_checkout_already_uses_the_same_skills(self):
+        repo = self.kit.parent
+        (repo / CODEX).parent.mkdir()
+        (repo / CODEX).symlink_to("../skills", target_is_directory=True)
+        self.assertIn("0 files added", self.cli(self.installer, "install", repo))
+        for skill in CONTENTS:
+            self.assertTrue((repo / CODEX / skill / "SKILL.md").samefile(self.kit / skill / "SKILL.md"))
+
+    def test_both_project_locations_and_repeat_installation(self):
+        for client, prefix in [("codex", CODEX), ("claude", Path(".claude/skills"))]:
+            self.cli(self.installer, "install", self.project, "--client", client)
+            self.assertEqual(set(CONTENTS), {p.name for p in (self.project / prefix).iterdir()})
+            for name in CONTENTS:
+                for source in (self.kit / name).rglob("*"):
+                    if source.is_file():
+                        dest = self.project / prefix / source.relative_to(self.kit)
+                        self.assertEqual(source.read_bytes(), dest.read_bytes())
+            self.assertIn("0 files added", self.cli(self.installer, "install", self.project, "--client", client))
+        self.assertFalse((self.project / "review").exists())
+        self.cli(self.installer, "install", self.project, "--with-reader")
+        self.assertTrue((self.project / "review/build.py").is_file())
+        self.assertFalse((self.project / "review/catalog.json").exists())
+        self.assertFalse((self.project / "papers").exists())
+        self.assertFalse((self.project / ".mcp.json").exists())
+        self.assertFalse((self.project / ".claude/settings.json").exists())
+
+    def test_conflict_prevents_partial_install(self):
+        existing = self.project / CODEX / "paper-writing/SKILL.md"
+        existing.parent.mkdir(parents=True)
+        existing.write_text("my existing workflow", encoding="utf-8")
+        self.cli(self.installer, "install", self.project, "--with-reader", success=False)
+        self.assertEqual("my existing workflow", existing.read_text(encoding="utf-8"))
+        self.assertFalse((self.project / CODEX / "research-setup").exists())
+        self.assertFalse((self.project / "review").exists())
+
+    @unittest.skipUnless(os.name == "posix", "symlink behavior")
+    def test_linked_target_is_left_alone(self):
+        (self.project / ".agents").symlink_to(self.home, target_is_directory=True)
+        self.cli(self.installer, "install", self.project, success=False)
+        self.assertFalse((self.home / "skills").exists())
+
+    def test_paper_and_export_are_non_destructive(self):
+        self.cli(self.installer, "install", self.project)
+        starter = CODEX / "research-setup/scripts/project.py"
+        writer = CODEX / "paper-writing/scripts"
+        self.cli(starter, "check")
+        self.cli(starter, "init", "../outside", success=False)
+        self.cli(starter, "init", "my-study")
+        paper = self.project / "papers/my-study"
+        (paper / "README.md").write_text("private research notes", encoding="utf-8")
+        self.cli(starter, "init", "my-study", success=False)
+        self.assertEqual((paper / "README.md").read_text(), "private research notes")
+        self.assertTrue((paper / "evidence/studies.csv").is_file())
+        self.cli(writer / "lint_tex.py", paper / "main.tex")
+        pdf = self.root / "example.pdf"
+        pdf.write_bytes(b"%PDF-1.7\nfixture")
+        args = [writer / "export.py", paper, "--pdf", pdf]
+        self.cli(*args, "--include", "README.md", success=False)
+        self.cli(*args)
+        with zipfile.ZipFile(paper / "exports/source.zip") as exported:
+            self.assertEqual(set(exported.namelist()), {"main.tex", "references.bib"})
+            self.assertEqual(exported.read("main.tex"), (paper / "main.tex").read_bytes())
+        pdf.write_bytes(b"%PDF-1.7\nupdated")
+        self.cli(*args, success=False)
+        self.assertEqual((paper / "exports/preview.pdf").read_bytes(), b"%PDF-1.7\nfixture")
+        self.cli(*args, "--replace")
+        self.assertEqual((paper / "exports/preview.pdf").read_bytes(), pdf.read_bytes())
+
+    def test_literature_tools_can_start_without_a_linked_account(self):
+        scripts = self.kit / "research-integrations/scripts"
+        self.assertIn("ICML", self.cli(scripts / "lit_search.py", "venues", "list", "ml"))
+        request = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}) + "\n"
+        for name, args, tool in [("literature_mcp.py", [], "lit_search"), ("zotero_mcp.py", ["serve"], "zotero_bibtex")]:
+            reply = json.loads(self.cli(scripts / name, *args, stdin=request))
+            self.assertIn(tool, {t["name"] for t in reply["result"]["tools"]})
+        self.assertFalse((self.kit / "papers").exists())
+        self.assertFalse((scripts.parent / "cache").exists())
+
+    @unittest.skipUnless(shutil.which("pdflatex") and shutil.which("pdftotext"), "TeX and Poppler optional")
+    def test_fresh_latex_export_can_be_read_locally(self):
+        skills = self.kit
+        self.cli(skills / "research-setup/scripts/project.py", "init", "test-tex")
+        paper = self.project / "papers/test-tex"
+        self.env.update({k: v for k, v in os.environ.items() if k.startswith(("TEX", "BIB", "BST", "LD_LIBRARY_PATH"))})
+        self.cli(skills / "paper-writing/scripts/export.py", paper)
+        data = self.cli(skills / "research-integrations/scripts/lit_search.py", "read",
+                        f"file:{paper / 'exports/preview.pdf'}")
+        self.assertIn("Working draft", data)
+
+
+if __name__ == "__main__":
+    unittest.main()

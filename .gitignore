@@ -1,0 +1,46 @@
+# Local project mappings and credentials
+config.local.json
+.research_integrations/
+.openai/
+.omx/
+.codex/
+.claude/
+.mcp.json
+.venv/
+.ruff_cache/
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+
+# Keep working papers, exports, review data and local deployments private.
+/papers/
+/folio-share/
+/dist/
+**/.runs/
+**/catalog.json
+**/library.json
+*.sqlite*
+*.db
+*.pdf
+*.zip
+*.tex
+*.bib
+*.csv
+*.html
+!review/index.html
+!skills/review/index.html
+
+# Local TeX intermediates
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store

@@ -1,0 +1,1320 @@
+{
+ "_doc": "Curated venue registry independent of publication year. A = flagship/top-tier, B = strong. Journals outside the registry use JCR or the CCF/JUFO/Norway lists from OpenAlex. Run lit_search.py venues refresh to update OpenAlex source IDs and CORE rankings in <FOLIO_RESEARCH_HOME>/cache/venues_auto.json.",
+ "policy": {
+  "default_years_back": 4,
+  "default_min_tier": "B",
+  "preprint_min_citations": 1000,
+  "preprint_min_citations_per_year": 50,
+  "promote_min_citations": 1000,
+  "journal_jcr": {
+   "A_min_percentile": 90,
+   "B_min_percentile": 75,
+   "require_editions": [
+    "SCIE",
+    "SSCI"
+   ],
+   "B_quartiles": [
+    "Q1",
+    "Q2"
+   ],
+   "_note": "Journals found in a JCR export (<FOLIO_RESEARCH_HOME>/jcr/*.csv): A = JIF percentile >= A_min_percentile within its category (estimated from JIF order inside the quartile when the export has no percentile/rank column), B = quartile in B_quartiles, else C. Editions outside require_editions (e.g. ESCI) -> C. Journals missing from the export fall back to the JUFO/Norway/CCF lists."
+  },
+  "journal_lists": {
+   "A": [
+    "ccf-a",
+    "jufo-3"
+   ],
+   "B": [
+    "ccf-b",
+    "jufo-2",
+    "norway-2"
+   ],
+   "_note": "Used only when no JCR export matches the journal. A: CCF-A or JUFO level 3; B: CCF-B, JUFO level 2 or Norwegian level 2. Lists are maintained by expert panels and carried by OpenAlex."
+  },
+  "conference_metrics_B": {
+   "h_index": 150,
+   "2yr_mean_citedness": 10
+  },
+  "core_ranks": {
+   "A*": "A",
+   "A": "B"
+  },
+  "core_fields": {
+   "4602": "ai",
+   "4603": "cv",
+   "4611": "ml",
+   "4608": "hci",
+   "4605": "dm",
+   "4601": "med"
+  },
+  "open_access": {
+   "closed_journal_min_tier": "A",
+   "rank_boost": 1.15,
+   "_note": "Readable papers (OA at the publisher, PMC, or a free arXiv/repository copy) rank higher; journal papers with no free full text are kept only if their venue is tier A (very well-known)."
+  }
+ },
+ "fields": {
+  "ml": "Machine learning",
+  "cv": "Computer vision & multimedia",
+  "nlp": "Natural language processing",
+  "speech": "Speech & audio",
+  "sp": "Signal processing",
+  "ai": "AI (general, agents)",
+  "dm": "Data mining, IR & web",
+  "hci": "HCI, ubiquitous & affective computing",
+  "robotics": "Robotics",
+  "med": "Biomedical engineering, health & medical imaging",
+  "neuro": "Neuroscience & neural engineering",
+  "multi": "Multidisciplinary (Nature/Science family)"
+ },
+ "venues": [
+  {
+   "abbr": "NeurIPS",
+   "name": "Advances in Neural Information Processing Systems",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "neural information processing systems",
+    "\\bneurips\\b",
+    "\\bnips\\b"
+   ]
+  },
+  {
+   "abbr": "ICML",
+   "name": "International Conference on Machine Learning",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "^(proceedings of (the )?)?(\\d+(st|nd|rd|th) )?international conference on machine learning( icml)?( \\d{4})?$",
+    "^icml( \\d{4})?$"
+   ]
+  },
+  {
+   "abbr": "ICLR",
+   "name": "International Conference on Learning Representations",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "international conference on learning representations",
+    "^iclr( \\d{4})?$"
+   ]
+  },
+  {
+   "abbr": "COLT",
+   "name": "Conference on Learning Theory",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "^(annual )?conference on (computational )?learning theory"
+   ]
+  },
+  {
+   "abbr": "AISTATS",
+   "name": "International Conference on Artificial Intelligence and Statistics",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "artificial intelligence and statistics",
+    "\\baistats\\b"
+   ]
+  },
+  {
+   "abbr": "UAI",
+   "name": "Conference on Uncertainty in Artificial Intelligence",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "ml",
+    "ai"
+   ],
+   "match": [
+    "uncertainty in artificial intelligence"
+   ]
+  },
+  {
+   "abbr": "JMLR",
+   "name": "Journal of Machine Learning Research",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "^(the )?journal of machine learning research$"
+   ]
+  },
+  {
+   "abbr": "TMLR",
+   "name": "Transactions on Machine Learning Research",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "^(the )?transactions on machine learning research$"
+   ]
+  },
+  {
+   "abbr": "TPAMI",
+   "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "ml",
+    "cv"
+   ],
+   "match": [
+    "^(the )?ieee transactions on pattern analysis and machine intelligence$"
+   ]
+  },
+  {
+   "abbr": "TNNLS",
+   "name": "IEEE Transactions on Neural Networks and Learning Systems",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "^(the )?ieee transactions on neural networks and learning systems$"
+   ]
+  },
+  {
+   "abbr": "NN",
+   "name": "Neural Networks",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "ml"
+   ],
+   "match": [
+    "^(the )?neural networks$"
+   ]
+  },
+  {
+   "abbr": "PR",
+   "name": "Pattern Recognition",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "ml",
+    "cv"
+   ],
+   "match": [
+    "^(the )?pattern recognition$"
+   ]
+  },
+  {
+   "abbr": "CVPR",
+   "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "cv"
+   ],
+   "match": [
+    "conference on computer vision and pattern recognition",
+    "^cvpr( \\d{4})?$"
+   ]
+  },
+  {
+   "abbr": "ICCV",
+   "name": "IEEE/CVF International Conference on Computer Vision",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "cv"
+   ],
+   "match": [
+    "international conference on computer vision(?! (theory|systems|and (image|graphics)))",
+    "^iccv( \\d{4})?$"
+   ]
+  },
+  {
+   "abbr": "ECCV",
+   "name": "European Conference on Computer Vision",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "cv"
+   ],
+   "match": [
+    "european conference on computer vision",
+    "^computer vision eccv\\b",
+    "^eccv( \\d{4})?$"
+   ],
+   "host": "lncs"
+  },
+  {
+   "abbr": "IJCV",
+   "name": "International Journal of Computer Vision",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "cv"
+   ],
+   "match": [
+    "^(the )?international journal of computer vision$"
+   ]
+  },
+  {
+   "abbr": "TIP",
+   "name": "IEEE Transactions on Image Processing",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "cv",
+    "sp"
+   ],
+   "match": [
+    "^(the )?ieee transactions on image processing$"
+   ]
+  },
+  {
+   "abbr": "ACMMM",
+   "name": "ACM International Conference on Multimedia",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "cv"
+   ],
+   "match": [
+    "^(proceedings of (the )?)?(\\d+(st|nd|rd|th) )?acm international conference on multimedia( \\d{4})?$",
+    "^acm multimedia( \\d{4})?$"
+   ]
+  },
+  {
+   "abbr": "WACV",
+   "name": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "cv"
+   ],
+   "match": [
+    "winter conference on applications of computer vision"
+   ]
+  },
+  {
+   "abbr": "BMVC",
+   "name": "British Machine Vision Conference",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "cv"
+   ],
+   "match": [
+    "british machine vision conference"
+   ]
+  },
+  {
+   "abbr": "ACL",
+   "name": "Annual Meeting of the Association for Computational Linguistics",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "annual meeting of the association for computational linguistics",
+    "^proceedings of the conference association for computational linguistics meeting$"
+   ],
+   "search": "Association for Computational Linguistics"
+  },
+  {
+   "abbr": "EMNLP",
+   "name": "Conference on Empirical Methods in Natural Language Processing",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "empirical methods in natural language processing",
+    "^emnlp( \\d{4})?$"
+   ]
+  },
+  {
+   "abbr": "NAACL",
+   "name": "Conference of the North American Chapter of the Association for Computational Linguistics",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "north american chapter of the association for computational linguistics",
+    "^naacl\\b"
+   ]
+  },
+  {
+   "abbr": "COLM",
+   "name": "Conference on Language Modeling",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "nlp",
+    "ml"
+   ],
+   "match": [
+    "conference on language modeling"
+   ]
+  },
+  {
+   "abbr": "TACL",
+   "name": "Transactions of the Association for Computational Linguistics",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "^(the )?transactions of the association for computational linguistics$"
+   ]
+  },
+  {
+   "abbr": "EACL",
+   "name": "Conference of the European Chapter of the Association for Computational Linguistics",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "european chapter of the association for computational linguistics",
+    "^eacl\\b"
+   ]
+  },
+  {
+   "abbr": "COLING",
+   "name": "International Conference on Computational Linguistics",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "international conference on computational linguistics",
+    "^coling\\b"
+   ]
+  },
+  {
+   "abbr": "Findings",
+   "name": "Findings of the Association for Computational Linguistics",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "findings of the association for computational linguistics"
+   ]
+  },
+  {
+   "abbr": "CL",
+   "name": "Computational Linguistics",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "nlp"
+   ],
+   "match": [
+    "^(the )?computational linguistics$"
+   ]
+  },
+  {
+   "abbr": "Interspeech",
+   "name": "Interspeech",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "speech"
+   ],
+   "match": [
+    "\\binterspeech\\b"
+   ]
+  },
+  {
+   "abbr": "ICASSP",
+   "name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "speech",
+    "sp"
+   ],
+   "match": [
+    "international conference on acoustics speech and signal processing",
+    "\\bicassp\\b"
+   ]
+  },
+  {
+   "abbr": "TASLP",
+   "name": "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "speech",
+    "nlp"
+   ],
+   "match": [
+    "^(the )?ieee acm transactions on audio speech and language processing$"
+   ]
+  },
+  {
+   "abbr": "SLT",
+   "name": "IEEE Spoken Language Technology Workshop",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "speech"
+   ],
+   "match": [
+    "spoken language technology workshop"
+   ]
+  },
+  {
+   "abbr": "ASRU",
+   "name": "IEEE Automatic Speech Recognition and Understanding Workshop",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "speech"
+   ],
+   "match": [
+    "automatic speech recognition and understanding workshop"
+   ]
+  },
+  {
+   "abbr": "TSP",
+   "name": "IEEE Transactions on Signal Processing",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "sp"
+   ],
+   "match": [
+    "^(the )?ieee transactions on signal processing$"
+   ]
+  },
+  {
+   "abbr": "JSTSP",
+   "name": "IEEE Journal of Selected Topics in Signal Processing",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "sp"
+   ],
+   "match": [
+    "^(the )?ieee journal of selected topics in signal processing$"
+   ]
+  },
+  {
+   "abbr": "SPM",
+   "name": "IEEE Signal Processing Magazine",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "sp"
+   ],
+   "match": [
+    "^(the )?ieee signal processing magazine$"
+   ]
+  },
+  {
+   "abbr": "SPL",
+   "name": "IEEE Signal Processing Letters",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "sp"
+   ],
+   "match": [
+    "^(the )?ieee signal processing letters$"
+   ]
+  },
+  {
+   "abbr": "SigPro",
+   "name": "Signal Processing",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "sp"
+   ],
+   "match": [
+    "^(the )?signal processing$"
+   ]
+  },
+  {
+   "abbr": "EUSIPCO",
+   "name": "European Signal Processing Conference",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "sp"
+   ],
+   "match": [
+    "european signal processing conference"
+   ]
+  },
+  {
+   "abbr": "AAAI",
+   "name": "AAAI Conference on Artificial Intelligence",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "ai"
+   ],
+   "match": [
+    "aaai conference on artificial intelligence(?! and interactive)"
+   ]
+  },
+  {
+   "abbr": "IJCAI",
+   "name": "International Joint Conference on Artificial Intelligence",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "ai"
+   ],
+   "match": [
+    "international joint conference on artificial intelligence"
+   ]
+  },
+  {
+   "abbr": "AIJ",
+   "name": "Artificial Intelligence",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "ai"
+   ],
+   "match": [
+    "^(the )?artificial intelligence$"
+   ]
+  },
+  {
+   "abbr": "JAIR",
+   "name": "Journal of Artificial Intelligence Research",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "ai"
+   ],
+   "match": [
+    "^(the )?journal of artificial intelligence research$"
+   ]
+  },
+  {
+   "abbr": "AAMAS",
+   "name": "International Conference on Autonomous Agents and Multiagent Systems",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "ai"
+   ],
+   "match": [
+    "conference on autonomous agents and multi ?agent systems",
+    "^(the )?autonomous agents and multi ?agent systems$"
+   ]
+  },
+  {
+   "abbr": "ECAI",
+   "name": "European Conference on Artificial Intelligence",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "ai"
+   ],
+   "match": [
+    "european conference on artificial intelligence"
+   ]
+  },
+  {
+   "abbr": "KDD",
+   "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "dm"
+   ],
+   "match": [
+    "\\bsigkdd\\b",
+    "^(proceedings of the )?(\\d+(st|nd|rd|th) )?(acm )?(international )?conference on knowledge discovery and data mining",
+    "^knowledge discovery and data mining$"
+   ]
+  },
+  {
+   "abbr": "WWW",
+   "name": "The ACM Web Conference",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "dm"
+   ],
+   "match": [
+    "^(proceedings of (the )?)?(acm )?web conference",
+    "world wide web conference",
+    "^www( \\d{4})?$"
+   ]
+  },
+  {
+   "abbr": "SIGIR",
+   "name": "International ACM SIGIR Conference on Research and Development in Information Retrieval",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "dm"
+   ],
+   "match": [
+    "research and development in information retrieval(?! in the asia)"
+   ]
+  },
+  {
+   "abbr": "ICDM",
+   "name": "IEEE International Conference on Data Mining",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "dm"
+   ],
+   "match": [
+    "^(proceedings )?(ieee )?international conference on data mining( icdm)?$"
+   ]
+  },
+  {
+   "abbr": "TKDE",
+   "name": "IEEE Transactions on Knowledge and Data Engineering",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "dm"
+   ],
+   "match": [
+    "^(the )?ieee transactions on knowledge and data engineering$"
+   ]
+  },
+  {
+   "abbr": "WSDM",
+   "name": "ACM International Conference on Web Search and Data Mining",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "dm"
+   ],
+   "match": [
+    "web search and data mining"
+   ]
+  },
+  {
+   "abbr": "CIKM",
+   "name": "ACM International Conference on Information and Knowledge Management",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "dm"
+   ],
+   "match": [
+    "conference on information and knowledge management"
+   ]
+  },
+  {
+   "abbr": "CHI",
+   "name": "CHI Conference on Human Factors in Computing Systems",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "hci"
+   ],
+   "match": [
+    "human factors in computing systems"
+   ]
+  },
+  {
+   "abbr": "UIST",
+   "name": "ACM Symposium on User Interface Software and Technology",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "hci"
+   ],
+   "match": [
+    "user interface software and technology"
+   ]
+  },
+  {
+   "abbr": "IMWUT",
+   "name": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "hci",
+    "med"
+   ],
+   "match": [
+    "interactive mobile wearable and ubiquitous technologies"
+   ]
+  },
+  {
+   "abbr": "PerCom",
+   "name": "IEEE International Conference on Pervasive Computing and Communications",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "hci"
+   ],
+   "match": [
+    "pervasive computing and communications"
+   ]
+  },
+  {
+   "abbr": "TAFFC",
+   "name": "IEEE Transactions on Affective Computing",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "hci",
+    "med"
+   ],
+   "match": [
+    "^(the )?ieee transactions on affective computing$"
+   ]
+  },
+  {
+   "abbr": "CSCW",
+   "name": "ACM Conference on Computer-Supported Cooperative Work and Social Computing",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "hci"
+   ],
+   "match": [
+    "computer supported cooperative work"
+   ]
+  },
+  {
+   "abbr": "TOCHI",
+   "name": "ACM Transactions on Computer-Human Interaction",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "hci"
+   ],
+   "match": [
+    "^(the )?acm transactions on computer human interaction$"
+   ]
+  },
+  {
+   "abbr": "ICRA",
+   "name": "IEEE International Conference on Robotics and Automation",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "robotics"
+   ],
+   "match": [
+    "international conference on robotics and automation"
+   ]
+  },
+  {
+   "abbr": "IROS",
+   "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "robotics"
+   ],
+   "match": [
+    "conference on intelligent robots and systems"
+   ]
+  },
+  {
+   "abbr": "RSS",
+   "name": "Robotics: Science and Systems",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "robotics"
+   ],
+   "match": [
+    "^robotics science and systems"
+   ]
+  },
+  {
+   "abbr": "CoRL",
+   "name": "Conference on Robot Learning",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "robotics",
+    "ml"
+   ],
+   "match": [
+    "conference on robot learning"
+   ]
+  },
+  {
+   "abbr": "T-RO",
+   "name": "IEEE Transactions on Robotics",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "robotics"
+   ],
+   "match": [
+    "^(the )?ieee transactions on robotics$"
+   ]
+  },
+  {
+   "abbr": "IJRR",
+   "name": "The International Journal of Robotics Research",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "robotics"
+   ],
+   "match": [
+    "^(the )?international journal of robotics research$"
+   ]
+  },
+  {
+   "abbr": "SciRobot",
+   "name": "Science Robotics",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "robotics"
+   ],
+   "match": [
+    "^(the )?science robotics$"
+   ]
+  },
+  {
+   "abbr": "RA-L",
+   "name": "IEEE Robotics and Automation Letters",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "robotics"
+   ],
+   "match": [
+    "^(the )?ieee robotics and automation letters$"
+   ]
+  },
+  {
+   "abbr": "MICCAI",
+   "name": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+   "type": "conference",
+   "tier": "A",
+   "fields": [
+    "med",
+    "cv"
+   ],
+   "match": [
+    "medical image computing and computer assisted intervention",
+    "^miccai\\b"
+   ],
+   "host": "lncs"
+  },
+  {
+   "abbr": "TMI",
+   "name": "IEEE Transactions on Medical Imaging",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med",
+    "cv"
+   ],
+   "match": [
+    "^(the )?ieee transactions on medical imaging$"
+   ]
+  },
+  {
+   "abbr": "MedIA",
+   "name": "Medical Image Analysis",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med",
+    "cv"
+   ],
+   "match": [
+    "^(the )?medical image analysis$"
+   ]
+  },
+  {
+   "abbr": "TBME",
+   "name": "IEEE Transactions on Biomedical Engineering",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med",
+    "sp"
+   ],
+   "match": [
+    "^(the )?ieee transactions on biomedical engineering$"
+   ]
+  },
+  {
+   "abbr": "JBHI",
+   "name": "IEEE Journal of Biomedical and Health Informatics",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "^(the )?ieee journal of biomedical and health informatics$"
+   ]
+  },
+  {
+   "abbr": "npjDM",
+   "name": "npj Digital Medicine",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "^(the )?npj digital medicine$"
+   ]
+  },
+  {
+   "abbr": "NatMed",
+   "name": "Nature Medicine",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "^(the )?nature medicine$"
+   ]
+  },
+  {
+   "abbr": "NatBME",
+   "name": "Nature Biomedical Engineering",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "^(the )?nature biomedical engineering$"
+   ]
+  },
+  {
+   "abbr": "LancetDH",
+   "name": "The Lancet Digital Health",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "^(the )?lancet digital health$"
+   ]
+  },
+  {
+   "abbr": "NEJM-AI",
+   "name": "NEJM AI",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "med",
+    "ai"
+   ],
+   "match": [
+    "^(the )?nejm ai$"
+   ]
+  },
+  {
+   "abbr": "JAMIA",
+   "name": "Journal of the American Medical Informatics Association",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "^(the )?journal of the american medical informatics association$"
+   ]
+  },
+  {
+   "abbr": "IPMI",
+   "name": "Information Processing in Medical Imaging",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "information processing in medical imaging"
+   ],
+   "host": "lncs"
+  },
+  {
+   "abbr": "ISBI",
+   "name": "IEEE International Symposium on Biomedical Imaging",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "international symposium on biomedical imaging"
+   ]
+  },
+  {
+   "abbr": "MIDL",
+   "name": "Medical Imaging with Deep Learning",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "medical imaging with deep learning"
+   ]
+  },
+  {
+   "abbr": "CHIL",
+   "name": "Conference on Health, Inference, and Learning",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "med",
+    "ml"
+   ],
+   "match": [
+    "conference on health inference and learning"
+   ]
+  },
+  {
+   "abbr": "ML4H",
+   "name": "Machine Learning for Health Symposium",
+   "type": "conference",
+   "tier": "B",
+   "fields": [
+    "med",
+    "ml"
+   ],
+   "match": [
+    "^machine learning for health"
+   ]
+  },
+  {
+   "abbr": "PhysiolMeas",
+   "name": "Physiological Measurement",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "med",
+    "sp"
+   ],
+   "match": [
+    "^(the )?physiological measurement$"
+   ]
+  },
+  {
+   "abbr": "CIBM",
+   "name": "Computers in Biology and Medicine",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "med"
+   ],
+   "match": [
+    "^(the )?computers in biology and medicine$"
+   ]
+  },
+  {
+   "abbr": "BSPC",
+   "name": "Biomedical Signal Processing and Control",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "med",
+    "sp"
+   ],
+   "match": [
+    "^(the )?biomedical signal processing and control$"
+   ]
+  },
+  {
+   "abbr": "NeuroImage",
+   "name": "NeuroImage",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "neuro"
+   ],
+   "match": [
+    "^(the )?neuroimage$"
+   ]
+  },
+  {
+   "abbr": "NatNeuro",
+   "name": "Nature Neuroscience",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "neuro"
+   ],
+   "match": [
+    "^(the )?nature neuroscience$"
+   ]
+  },
+  {
+   "abbr": "Neuron",
+   "name": "Neuron",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "neuro"
+   ],
+   "match": [
+    "^(the )?neuron$"
+   ]
+  },
+  {
+   "abbr": "JNE",
+   "name": "Journal of Neural Engineering",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "neuro",
+    "med"
+   ],
+   "match": [
+    "^(the )?journal of neural engineering$"
+   ]
+  },
+  {
+   "abbr": "TNSRE",
+   "name": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "neuro",
+    "med"
+   ],
+   "match": [
+    "^(the )?ieee transactions on neural systems and rehabilitation engineering$"
+   ]
+  },
+  {
+   "abbr": "Nature",
+   "name": "Nature",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "multi"
+   ],
+   "match": [
+    "^(the )?nature$"
+   ]
+  },
+  {
+   "abbr": "Science",
+   "name": "Science",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "multi"
+   ],
+   "match": [
+    "^(the )?science$"
+   ]
+  },
+  {
+   "abbr": "Cell",
+   "name": "Cell",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "multi"
+   ],
+   "match": [
+    "^(the )?cell$"
+   ]
+  },
+  {
+   "abbr": "PNAS",
+   "name": "Proceedings of the National Academy of Sciences",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "multi"
+   ],
+   "match": [
+    "^proceedings of the national academy of sciences( of the united states of america)?$"
+   ]
+  },
+  {
+   "abbr": "NatMI",
+   "name": "Nature Machine Intelligence",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "multi",
+    "ml"
+   ],
+   "match": [
+    "^(the )?nature machine intelligence$"
+   ]
+  },
+  {
+   "abbr": "NatCommun",
+   "name": "Nature Communications",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "multi"
+   ],
+   "match": [
+    "^(the )?nature communications$"
+   ]
+  },
+  {
+   "abbr": "NatMethods",
+   "name": "Nature Methods",
+   "type": "journal",
+   "tier": "A",
+   "fields": [
+    "multi"
+   ],
+   "match": [
+    "^(the )?nature methods$"
+   ]
+  },
+  {
+   "abbr": "SciAdv",
+   "name": "Science Advances",
+   "type": "journal",
+   "tier": "B",
+   "fields": [
+    "multi"
+   ],
+   "match": [
+    "^(the )?science advances$"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko" data-mode="standalone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Folio · 논문 검토실</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230f6958'/%3E%3Cpath fill='white' d='M10 8h21v6H17v5h10v6H17v7h-7z'/%3E%3C/svg%3E">
+  <!--style-->
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="Folio">
+      <svg width="32" height="34" viewBox="0 0 34 36" aria-hidden="true">
+        <path fill="#a2d7c5" d="M4 6 25 1l4 21-20 8Z"/>
+        <path fill="#08725d" d="M2 5h28v22L20 35H2Z"/>
+        <path fill="#5fbd9e" d="M20 35v-8h10Z"/>
+        <path d="M10 26V12h13m-13 7h9" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Folio</span>
+    </div>
+    <div class="bar-line"></div>
+    <button class="paper-select" id="library" title="원고 선택"><span id="paper-name"></span><i data-icon="down"></i></button>
+    <button class="revision" id="revision" title="원고 버전과 변경 이력"><i data-icon="branch"></i><span></span></button>
+    <div class="fill"></div>
+    <a id="repo" class="btn plain" target="_blank" rel="noopener noreferrer" title="GitHub에서 원고 열기" aria-label="GitHub에서 원고 열기"><i data-icon="github"></i><span>GitHub</span></a>
+    <button id="downloads" class="btn plain" title="파일 내려받기" aria-label="파일 내려받기"><i data-icon="download"></i><span>다운로드</span></button>
+    <button id="overleaf" class="btn primary"><i data-icon="leaf"></i><span>Overleaf</span><span class="suffix">로 열기</span></button>
+  </header>
+  <main class="layout">
+    <aside class="side outline" aria-label="논문 목차" id="outline">
+      <div class="side-heading"><h2>목차</h2><div class="fill"></div><button class="icon-btn" data-action="left" aria-label="목차 닫기" title="목차 닫기"><i data-icon="panel"></i></button></div>
+      <nav id="sections" aria-label="페이지 이동"></nav>
+      <div class="side-footer">
+        <button class="row-btn" id="source"><i data-icon="code"></i>LaTeX 원문</button>
+        <button class="row-btn" id="compare"><i data-icon="diff"></i>버전 비교</button>
+        <button class="row-btn" id="help"><i data-icon="help"></i>사용 방법</button>
+      </div>
+    </aside>
+    <section class="reader" aria-label="검토용 원고">
+      <div class="tools">
+        <div class="tool-group left-tools">
+          <button class="icon-btn show-left" data-action="left" aria-controls="outline" aria-label="목차 열기" title="목차 열기"><i data-icon="panel"></i></button>
+          <button class="icon-btn arrow-prev" id="prev" aria-label="이전 페이지" title="이전 페이지"><i data-icon="up"></i></button>
+          <label class="pages-counter"><input id="page-number" type="text" inputmode="numeric" maxlength="4" value="1" aria-label="페이지 번호"><span>/</span><span id="total-pages"></span></label>
+          <button class="icon-btn arrow-next" id="next" aria-label="다음 페이지" title="다음 페이지"><i data-icon="down"></i></button>
+        </div>
+        <div class="tool-group zoom">
+          <button id="minus" class="icon-btn" aria-label="축소" title="축소"><i data-icon="minus"></i></button>
+          <button id="fit" class="zoom-label" aria-label="너비에 맞추기" title="너비에 맞추기">100%</button>
+          <button id="plus" class="icon-btn" aria-label="확대" title="확대"><i data-icon="plus"></i></button>
+        </div>
+        <div class="tool-group right-tools">
+          <button class="icon-btn" id="find" title="원고에서 찾기  /" aria-label="원고에서 찾기" aria-expanded="false"><i data-icon="search"></i></button>
+          <span class="tool-line"></span>
+          <button class="icon-btn toggle" id="pen" aria-pressed="false" aria-label="부분 지시" aria-keyshortcuts="[" title="글자 사이에 빨간 대괄호로 지시 쓰기  ["><i data-icon="brackets"></i><span>부분 지시</span></button>
+          <button class="icon-btn toggle" id="pin" aria-pressed="false" aria-label="위치 지정" title="그림이나 표에 위치 지정"><i data-icon="pin"></i><span>위치 지정</span></button>
+          <button class="icon-btn show-right" data-action="right" title="리뷰 열기" aria-label="리뷰 열기" aria-controls="reviews"><i data-icon="comment"></i><b id="bubble" hidden></b></button>
+        </div>
+      </div>
+      <div id="search-bar" class="search-bar" hidden>
+        <i data-icon="search"></i><input type="search" id="search-query" aria-label="원고에서 찾을 문구" placeholder="단어나 문장 검색" autocomplete="off">
+        <span id="hits" aria-live="polite"></span>
+        <button class="icon-btn" id="prev-hit" aria-label="이전 결과"><i data-icon="up"></i></button>
+        <button class="icon-btn" id="next-hit" aria-label="다음 결과"><i data-icon="down"></i></button>
+        <button class="icon-btn" id="close-find" aria-label="검색 닫기"><i data-icon="close"></i></button>
+      </div>
+      <div id="pin-tip" class="pin-tip" hidden><i data-icon="pin"></i>의견을 남길 위치를 누르세요<button id="unpin">취소</button></div>
+      <div id="pen-tip" class="pin-tip" hidden><i data-icon="brackets"></i>지시를 넣을 글자 사이를 누르세요<button id="pen-off">취소</button></div>
+      <section id="inline-writer" aria-label="부분 지시 작성" hidden>
+        <header class="insert-head">
+          <i data-icon="brackets"></i><strong>부분 지시</strong><span id="insert-location"></span>
+          <div class="fill"></div><button class="icon-btn" id="insert-close" aria-label="부분 지시 닫기"><i data-icon="close"></i></button>
+        </header>
+        <div class="insert-context" lang="en"><span id="insert-before"></span><span class="insert-ink">[<span id="insert-field" lang="ko" role="textbox" contenteditable="plaintext-only" aria-label="빨간색 부분 지시" aria-multiline="true" data-placeholder="여기에 지시를 입력하세요"></span>]</span><span id="insert-after"></span></div>
+        <div class="insert-presets" role="group" aria-label="지시 예시">
+          <button>단어 수정</button><button>참고문헌 추가</button><button>표 추가</button><button>그림 추가</button>
+        </div>
+        <div class="error" id="insert-error" role="alert"></div>
+        <footer class="insert-actions">
+          <div id="insert-step"><span>위치</span>
+            <button class="icon-btn" id="step-back" aria-label="한 글자 앞에 삽입" title="한 글자 앞으로"><i data-icon="left"></i></button>
+            <button class="icon-btn" id="step-forward" aria-label="한 글자 뒤에 삽입" title="한 글자 뒤로"><i data-icon="right"></i></button>
+          </div>
+          <div class="fill"></div><button class="btn plain slim" id="insert-cancel">취소</button>
+          <button class="btn primary slim" id="insert-save" disabled>지시 저장</button>
+        </footer>
+      </section>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="논문 페이지. 원하는 문장을 선택해 의견을 남길 수 있습니다.">
+        <div id="sheets"></div>
+      </div>
+      <div class="selection-bar" id="selection-bar" hidden>
+        <button id="annotate"><i data-icon="commentPlus"></i>리뷰 남기기</button>
+        <button id="after-quote" title="선택 끝에 대괄호 지시 넣기"><i data-icon="brackets"></i>뒤에 지시</button>
+        <button id="copy-quote" title="선택 문구 복사" aria-label="선택 문구 복사"><i data-icon="copy"></i></button>
+      </div>
+    </section>
+    <aside class="side reviews" id="reviews" aria-label="리뷰">
+      <div class="side-heading"><h2>지시와 리뷰</h2><span id="review-count" class="badge">0</span><div class="fill"></div>
+        <button class="icon-btn" id="refresh" title="새로고침" aria-label="리뷰 새로고침"><i data-icon="refresh"></i></button>
+        <button class="icon-btn" data-action="right" aria-label="리뷰 닫기" title="리뷰 닫기"><i data-icon="panelRight"></i></button>
+      </div>
+      <div id="status-alert" role="status" hidden></div>
+      <div class="review-scroll">
+        <div id="composer" hidden></div>
+        <div id="review-list"></div>
+      </div>
+      <div class="review-foot">
+        <button class="btn" id="new-review"><i data-icon="plus"></i><span>페이지 리뷰</span></button>
+        <button class="btn primary" id="review-export" title="부분 지시와 리뷰 내보내기"><i data-icon="download"></i><span>내보내기</span></button>
+        <div class="storage" id="storage" role="status"></div>
+      </div>
+    </aside>
+    <button class="scrim" aria-label="패널 닫기" id="scrim"></button>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" id="close-dialog" aria-label="닫기"><i data-icon="close"></i></button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <template id="empty-library">
+    <header class="topbar"><span class="bar-line"></span><span>논문 검토실</span></header>
+    <main class="start-reader">
+      <section aria-labelledby="start-title">
+        <h1 id="start-title">아직 등록된 원고가 없습니다</h1>
+        <p>개인 작업 폴더에서 첫 원고를 등록하면 문장을 선택해 수정 지시를 남기고 리뷰를 내보낼 수 있습니다.</p>
+        <ol>
+          <li>원고 소스와 검토용 PDF, 소스 ZIP을 함께 커밋하세요.</li>
+          <li><code>review/catalog.json</code>에 원고 정보를 입력하세요.</li>
+          <li>원고 버전을 지정하고 검토실을 다시 빌드하세요.</li>
+        </ol>
+        <p class="start-guide">설치 안내서의 ‘오프라인 검토실 만들기’에서 명령을 확인할 수 있습니다.</p>
+      </section>
+    </main>
+  </template>
+  <noscript>페이지와 리뷰를 보려면 JavaScript가 필요합니다.</noscript>
+  <script type="application/json" id="paper-data"><!--papers--></script>
+  <!--app-->
+</body>
+</html>

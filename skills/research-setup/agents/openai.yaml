@@ -1,0 +1,4 @@
+interface:
+  display_name: "연구 환경과 새 원고 준비"
+  short_description: "로컬 연구 도구를 점검하고 논문별 폴더와 근거표를 준비합니다"
+  default_prompt: "$research-setup 현재 환경에서 가능한 연구 단계를 확인하고 새 논문 폴더를 준비해 줘."

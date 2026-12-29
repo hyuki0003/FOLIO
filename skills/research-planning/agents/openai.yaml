@@ -1,0 +1,4 @@
+interface:
+  display_name: "연구 설계와 가설 검토"
+  short_description: "선행연구의 빈틈을 질문으로 바꾸고 비교 조건과 분석 계획을 기록합니다"
+  default_prompt: "$research-planning 이 연구의 질문과 근거를 확인하고, 실험·사후 분석·서베이 중 맞는 계획을 세워 줘."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "실험 실행과 결과 등록"
+  short_description: "계획에 맞춰 로컬 실험을 실행하거나 기존 결과와 실패 기록을 등록합니다"
+  default_prompt: "$research-execution 계획과 실행 환경을 확인하고 지정한 결과를 실행 ID별로 등록한 뒤 상태를 알려 줘."

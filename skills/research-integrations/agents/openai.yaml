@@ -1,0 +1,4 @@
+interface:
+  display_name: "문헌 조사와 근거 정리"
+  short_description: "문헌을 검색하고 출판본과 원문 근거를 대조해 인용 자료를 정리합니다"
+  default_prompt: "$research-integrations 연구 질문에 맞는 문헌을 찾고 원문 위치와 한계를 근거표로 정리해 줘."

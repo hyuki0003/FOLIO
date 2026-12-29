@@ -1,0 +1,9 @@
+dist/
+.openai/
+catalog.json
+library.json
+*.sqlite*
+*.db
+*.html
+!index.html
+__pycache__/
