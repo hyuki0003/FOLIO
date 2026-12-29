@@ -252,7 +252,7 @@ python3 -B skills/paper-writing/scripts/export.py papers/my-study
 
 **Codex 또는 Claude Code**에 저널이나 학회의 LaTeX 템플릿과 작성 지침을 첨부하세요. 원하는 양식으로 새 원고를 쓰거나 기존 원고의 형식을 바꾸고, 검토용 PDF와 Overleaf용 소스 ZIP을 받을 수 있습니다.
 
-같은 원고를 *IEEE Transactions on Signal Processing*과 Elsevier의 *Signal Processing* 양식으로 비교해 보세요. 첫 페이지를 누르면 전체 PDF가 열립니다.
+Folio가 만든 원고를 확인해보세요 (각각 *IEEE Transactions on Signal Processing*과 Elsevier의 *Signal Processing* 양식). 원하는 저널에 제출하지 못하는 경우가 있잖아요?
 
 | IEEE · 2단 | Elsevier · 1단 |
 |:---:|:---:|
