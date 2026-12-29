@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="#첫-프로젝트-만들기"><img src="assets/banner.png" alt="FOLIO — For Our Logical Ideas &amp; Originality" width="100%"></a>
+  <a href="#codex로-한-번에-설치하기"><img src="assets/banner.png" alt="FOLIO — For Our Logical Ideas &amp; Originality" width="100%"></a>
 </h1>
 
 <p align="center">
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#첫-프로젝트-만들기">연구 준비</a> →
+  <a href="#codex로-한-번에-설치하기">연구 준비</a> →
   <a href="#연구-진행하기">문헌 조사와 설계</a> →
   <a href="#실행과-분석">실행과 분석</a> →
   <a href="#원고-작성과-출력">집필</a> →
@@ -21,7 +21,21 @@ FOLIO는 **연구 스킬 8개와 PDF 검토실**을 제공합니다. 선행연�
 2. **FOLIO 검토실**에서 내보낸 리뷰를 대화에 첨부해 원고 수정을 요청합니다.
 3. **Git**으로 원고와 심사 이력을 관리하고, 최종 프로젝트는 **Overleaf**에서 공유합니다.
 
-**[설치하기](#첫-프로젝트-만들기)** · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [저널·학회 양식](#저널과-학회-양식-지원) · [스킬 가이드](skills/README.md)
+**[Codex로 설치](#codex로-한-번에-설치하기)** · [직접 설치](#첫-프로젝트-만들기) · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [저널·학회 양식](#저널과-학회-양식-지원) · [스킬 가이드](skills/README.md)
+
+## Codex로 한 번에 설치하기
+
+연구 폴더를 만들 위치에서 Codex를 여세요. 아래 문단 전체를 복사해 **채팅창에 한 번만 붙여 넣으세요.**
+
+```text
+https://github.com/hyuki0003/FOLIO.git 저장소를 복제해 줘.
+README의 ‘첫 프로젝트 만들기’에 따라 현재 폴더 아래 my-research에
+Codex용 연구 스킬 8개와 오프라인 PDF 검토실 도구를 설치해 줘.
+기존 파일은 보존하고 첫 논문 my-study의 폴더와 기본 원고, 근거표를 만들어 줘.
+설치 상태를 점검한 뒤 작업 폴더의 전체 경로와 추가로 필요한 도구를 알려 줘.
+```
+
+설치가 끝나면 `my-research/`에서 Codex의 새 세션을 열고 [첫 대화](#첫-대화)로 이어가세요. Claude Code를 쓰거나 직접 설치하려면 [첫 프로젝트 만들기](#첫-프로젝트-만들기)를 참고하세요.
 
 ## 지금 가진 자료로 시작하기
 
@@ -233,10 +247,10 @@ python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
 
 | IEEE · 2단 | Elsevier · 1단 |
 |:---:|:---:|
-| [![IEEE Transactions on Signal Processing 예시 첫 페이지](Examples/ieee-tsp/exports/first-page.png)](Examples/ieee-tsp/exports/preview.pdf) | [![Elsevier Signal Processing 예시 첫 페이지](Examples/elsevier-sp/exports/first-page.png)](Examples/elsevier-sp/exports/preview.pdf) |
-| [PDF 1쪽](Examples/ieee-tsp/exports/preview.pdf) · [ZIP](Examples/ieee-tsp/exports/source.zip?raw=true) | [PDF 4쪽](Examples/elsevier-sp/exports/preview.pdf) · [ZIP](Examples/elsevier-sp/exports/source.zip?raw=true) |
+| [![IEEE Transactions on Signal Processing 예시 첫 페이지](examples/ieee-tsp/exports/first-page.png)](examples/ieee-tsp/exports/preview.pdf) | [![Elsevier Signal Processing 예시 첫 페이지](examples/elsevier-sp/exports/first-page.png)](examples/elsevier-sp/exports/preview.pdf) |
+| [PDF 1쪽](examples/ieee-tsp/exports/preview.pdf) · [ZIP](examples/ieee-tsp/exports/source.zip?raw=true) | [PDF 4쪽](examples/elsevier-sp/exports/preview.pdf) · [ZIP](examples/elsevier-sp/exports/source.zip?raw=true) |
 
-[Overleaf에서 예시 열기](Examples/) · [도구별 요청문 보기](Examples/README.md#내-원고에-적용하기)
+[Overleaf에서 예시 열기](examples/) · [도구별 요청문 보기](examples/README.md#내-원고에-적용하기)
 
 ## 검토실에서 수정 요청하기
 

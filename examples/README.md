@@ -9,12 +9,12 @@ FOLIO에서는 **Codex와 Claude Code 모두** IEEE와 Elsevier를 비롯한 여
 | [**IEEE Transactions on Signal Processing**](https://signalprocessingsociety.org/publications-resources/information-authors) | [**Signal Processing**](https://www.sciencedirect.com/journal/signal-processing/publish/guide-for-authors) |
 | [![IEEE 2단 원고 첫 페이지](ieee-tsp/exports/first-page.png)](ieee-tsp/exports/preview.pdf) | [![Elsevier 1단 심사용 원고 첫 페이지](elsevier-sp/exports/first-page.png)](elsevier-sp/exports/preview.pdf) |
 | [PDF 1쪽](ieee-tsp/exports/preview.pdf) | [PDF 4쪽](elsevier-sp/exports/preview.pdf) |
-| [Overleaf 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2FExamples%2Fieee-tsp%2Fexports%2Fsource.zip) | [Overleaf 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2FExamples%2Felsevier-sp%2Fexports%2Fsource.zip) |
+| [Overleaf 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2Fexamples%2Fieee-tsp%2Fexports%2Fsource.zip) | [Overleaf 열기](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fhyuki0003%2FFOLIO%2Fmain%2Fexamples%2Felsevier-sp%2Fexports%2Fsource.zip) |
 | [ZIP](ieee-tsp/exports/source.zip?raw=true) · [main.tex](ieee-tsp/main.tex) | [ZIP](elsevier-sp/exports/source.zip?raw=true) · [main.tex](elsevier-sp/main.tex) |
 
 ## 내 원고에 적용하기
 
-[FOLIO 작업 폴더](../README.md#첫-프로젝트-만들기)에서 원고와 투고처의 템플릿 ZIP, 최신 작성 지침을 첨부하세요. 두 예시 모두 Codex에서는 `$paper-writing`으로, Claude Code에서는 `/paper-writing`으로 시작하면 됩니다.
+[FOLIO 작업 폴더](../README.md#codex로-한-번에-설치하기)에서 원고와 투고처의 템플릿 ZIP, 최신 작성 지침을 첨부하세요. 두 예시 모두 Codex에서는 `$paper-writing`으로, Claude Code에서는 `/paper-writing`으로 시작하면 됩니다.
 
 ### Codex에서 IEEE 양식 요청하기
 
