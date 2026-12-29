@@ -21,7 +21,7 @@ FOLIO는 **연구 스킬 8개와 PDF 검토실**을 제공합니다. 선행연�
 2. **FOLIO 검토실**에서 내보낸 리뷰를 대화에 첨부해 원고 수정을 요청합니다.
 3. **Git**으로 원고와 심사 이력을 관리하고, 최종 프로젝트는 **Overleaf**에서 공유합니다.
 
-**[설치하기](#첫-프로젝트-만들기)** · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [저널 예시](#저널별-조판-예시) · [스킬 가이드](skills/README.md)
+**[설치하기](#첫-프로젝트-만들기)** · [첫 대화](#첫-대화) · [전체 흐름도](#연구부터-심사까지) · [저널·학회 양식](#저널과-학회-양식-지원) · [스킬 가이드](skills/README.md)
 
 ## 지금 가진 자료로 시작하기
 
@@ -33,6 +33,7 @@ FOLIO는 **연구 스킬 8개와 PDF 검토실**을 제공합니다. 선행연�
 | [실험 가설](#실행과-분석) | my-study의 가설을 반박할 수 있는 실험을 설계해 줘. 비교군과 평가 기준부터 보여 줘. |
 | [결과 CSV](#실행과-분석) | my-study의 기존 결과를 선행연구와 대조해 줘. 직접 비교하기 어려운 값은 구분해 줘. |
 | [분석 보고서](#원고-작성과-출력) | my-study의 근거표와 보고서로 영문 초안을 쓰고 첨부한 학회 양식으로 PDF를 만들어 줘. |
+| [원고와 투고 템플릿](#저널과-학회-양식-지원) | my-study를 첨부한 저널 양식에 맞춰 줘. 본문과 수치는 유지하고 PDF와 Overleaf용 ZIP을 만들어 줘. |
 | [검토할 초안](#검토실에서-수정-요청하기) | my-study의 최신 PDF와 소스로 오프라인 검토실을 만들어 줘. |
 | [심사용 원고](#독립-심사와-재심) | my-study의 현재 판본을 네 명이 독립 심사해 줘. 원고는 그대로 두고 보고서만 남겨 줘. |
 
@@ -224,16 +225,18 @@ python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
 
 그림이나 별도 절은 `--include`로 추가합니다. 기존 출력물을 교체할 때는 판본을 확인하고 `--replace`를 붙이세요. [빌드 옵션 보기](skills/paper-writing/references/writing.md)
 
-### 저널별 조판 예시
+### 저널과 학회 양식 지원
 
-이동평균 필터 원고 한 편을 *IEEE Transactions on Signal Processing*과 Elsevier의 *Signal Processing* 양식으로 조판했습니다. 첫 페이지를 눌러 전체 PDF를 열고, IEEE 1쪽과 Elsevier 3쪽의 그래프와 표를 비교해 보세요.
+**Codex 또는 Claude Code**에 저널이나 학회의 LaTeX 템플릿과 작성 지침을 첨부하세요. 원하는 양식으로 새 원고를 쓰거나 기존 원고의 형식을 바꾸고, 검토용 PDF와 Overleaf용 소스 ZIP을 받을 수 있습니다.
+
+같은 원고를 *IEEE Transactions on Signal Processing*과 Elsevier의 *Signal Processing* 양식으로 비교해 보세요. 첫 페이지를 누르면 전체 PDF가 열립니다.
 
 | IEEE · 2단 | Elsevier · 1단 |
 |:---:|:---:|
 | [![IEEE Transactions on Signal Processing 예시 첫 페이지](Examples/ieee-tsp/exports/first-page.png)](Examples/ieee-tsp/exports/preview.pdf) | [![Elsevier Signal Processing 예시 첫 페이지](Examples/elsevier-sp/exports/first-page.png)](Examples/elsevier-sp/exports/preview.pdf) |
 | [PDF 1쪽](Examples/ieee-tsp/exports/preview.pdf) · [ZIP](Examples/ieee-tsp/exports/source.zip?raw=true) | [PDF 4쪽](Examples/elsevier-sp/exports/preview.pdf) · [ZIP](Examples/elsevier-sp/exports/source.zip?raw=true) |
 
-[원본과 Overleaf 링크](Examples/) · [내 원고에 적용하기](Examples/README.md#내-원고에-적용하기)
+[Overleaf에서 예시 열기](Examples/) · [도구별 요청문 보기](Examples/README.md#내-원고에-적용하기)
 
 ## 검토실에서 수정 요청하기
 
@@ -322,3 +325,7 @@ $paper-review 확인한 개정본과 답변서로 review1/round1 재심을 진�
 ```
 
 개정을 마치면 최종 PDF, 소스 ZIP과 저자 답변서가 같은 판본을 가리키는지 확인하세요. [심사 절차와 판정 기준](skills/paper-review/references/panel.md) · [개정과 재심 요청문](skills/README.md#독립-심사와-재심)
+
+## 라이선스
+
+FOLIO는 [MIT 라이선스](LICENSE)로 배포합니다.
