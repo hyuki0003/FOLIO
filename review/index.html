@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <title>Folio · 논문 검토실</title>
+  <title>Folio Space · 논문 검토실</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230f6958'/%3E%3Cpath fill='white' d='M10 8h21v6H17v5h10v6H17v7h-7z'/%3E%3C/svg%3E">
   <!--style-->
 </head>
@@ -120,17 +120,17 @@
     <div id="dialog-content"></div>
   </dialog>
   <template id="empty-library">
-    <header class="topbar"><span class="bar-line"></span><span>논문 검토실</span></header>
+    <header class="topbar"><span class="bar-line"></span><span>Folio Space</span></header>
     <main class="start-reader">
       <section aria-labelledby="start-title">
         <h1 id="start-title">아직 등록된 원고가 없습니다</h1>
-        <p>개인 작업 폴더에서 첫 원고를 등록하면 문장을 선택해 수정 지시를 남기고 리뷰를 내보낼 수 있습니다.</p>
+        <p>검토실이 준비됐습니다. 논문을 시작할 때 Codex나 Claude Code에 연구 질문과 논문 ID를 알려 주세요.</p>
         <ol>
-          <li>원고 소스와 검토용 PDF, 소스 ZIP을 함께 커밋하세요.</li>
-          <li><code>review/catalog.json</code>에 원고 정보를 입력하세요.</li>
-          <li>원고 버전을 지정하고 검토실을 다시 빌드하세요.</li>
+          <li>논문마다 <code>papers/</code> 아래에 폴더를 하나씩 만듭니다.</li>
+          <li>초안이 준비되면 AI에 “이 원고를 Folio Space에 등록해 줘”라고 요청하세요.</li>
+          <li>등록 후 이 페이지를 새로고침해 원고를 검토하세요.</li>
         </ol>
-        <p class="start-guide">설치 안내서의 ‘오프라인 검토실 만들기’에서 명령을 확인할 수 있습니다.</p>
+        <p class="start-guide">검토실에는 직접 등록한 원고만 표시됩니다.</p>
       </section>
     </main>
   </template>

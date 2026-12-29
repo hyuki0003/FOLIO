@@ -59,7 +59,7 @@ $research-setup my-study의 README와 review-notes를 읽고 HYP-001의 analysis
 
 ## 오프라인 검토실로 전달하기
 
-설치 시 `--with-reader`를 사용한 프로젝트에서 로컬 검토실을 만들 수 있다. `review/catalog.json`에 프로젝트 소유자가 지정한 저장소와 논문을 등록한다. 기존 목록과 원고를 유지한다. 아래는 새 카탈로그 한 건의 형식이다.
+`setup`은 빈 Folio Space와 `review/catalog.json`을 준비한다. 사용자가 특정 논문을 등록해 달라고 요청한 경우에만 해당 항목을 추가한다. 기존 목록과 원고를 유지한다. 아래는 논문을 한 편 등록한 예시다.
 
 ```json
 {
@@ -68,12 +68,12 @@ $research-setup my-study의 README와 review-notes를 읽고 HYP-001의 analysis
 }
 ```
 
-원고와 참고문헌, PDF, `exports/source.zip`이 같은 로컬 Git 커밋에 있는지 확인한다. 그 커밋이 `HEAD`일 때 아래 명령으로 새 HTML을 만든다. 카탈로그에 등록한 모든 원고가 함께 들어가므로 공유 대상을 확인한다.
+원고와 참고문헌, PDF, `exports/source.zip`이 같은 로컬 Git 커밋에 있는지 확인한다. 공개 배포본은 `papers/`를 Git에서 제외하므로 개인 원고를 임의로 추적하거나 공개 저장소에 푸시하지 않는다. 해당 커밋이 `HEAD`일 때 아래 명령으로 같은 Folio Space를 갱신한다. 카탈로그에 등록한 모든 원고가 함께 들어가므로 공유 대상을 확인한다.
 
 ```sh
 python3 -B review/pin.py my-study --ref HEAD --write
 python3 -B review/build.py --out review/library.json
-node review/assemble.mjs --html papers/my-study/exports/review.html
+node review/assemble.mjs --html review/index.local.html
 ```
 
 브라우저에서 부분 지시나 문단 리뷰를 저장한 후 Markdown 또는 JSON으로 내보내 `paper-writing`에 전달한다. 개정본을 확인한 뒤 반영한 의견을 정리한다. 독립 심사와 재심은 별도 요청과 이력으로 관리한다.

@@ -96,6 +96,51 @@ class PortableKit(unittest.TestCase):
         self.assertFalse((self.project / CODEX / "research-setup").exists())
         self.assertFalse((self.project / "review").exists())
 
+    @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
+    def test_setup_prepares_space_before_any_paper(self):
+        for client, prefix in [("codex", CODEX), ("claude", Path(".claude/skills"))]:
+            with self.subTest(client=client):
+                self.project = self.root / client
+                self.project.mkdir()
+                result = self.cli(self.installer, "setup", "--client", client)
+                self.assertEqual({prefix.parts[0], "papers", "review"},
+                                 {p.name for p in self.project.iterdir()})
+                self.assertEqual([], list((self.project / "papers").iterdir()))
+                for name in CONTENTS:
+                    self.assertIn("OK " + name, result)
+                    self.assertTrue((self.project / prefix / name / "SKILL.md").is_file())
+                review = self.project / "review"
+                self.assertEqual(json.loads((review / "catalog.json").read_text()), {"repository": "", "papers": []})
+                self.assertEqual(json.loads((review / "library.json").read_text()), [])
+                page = review / "index.local.html"
+                self.assertIn(page.as_uri(), result)
+                self.assertIn("Folio Space", page.read_text(encoding="utf-8"))
+                self.assertNotIn("<!--papers-->", page.read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
+    def test_setup_preserves_existing_manuscripts_and_space(self):
+        self.cli(self.installer, "setup")
+        self.cli(CODEX / "research-setup/scripts/project.py", "init", "existing-paper")
+        (self.project / "papers/existing-paper/main.tex").write_text("local changes")
+        review = self.project / "review"
+        (review / "catalog.json").write_text('{"repository":"owner/papers","papers":[]}')
+        (review / "index.local.html").write_text("personal review page")
+        before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in self.project.rglob("*") if p.is_file()}
+        self.assertIn("0 files added", self.cli(self.installer, "setup"))
+        self.assertEqual(before, {p: (p.read_bytes(), p.stat().st_mtime_ns)
+                                  for p in self.project.rglob("*") if p.is_file()})
+
+    @unittest.skipUnless(os.name == "posix", "symlink behavior")
+    def test_setup_leaves_linked_paper_or_reader_paths_alone(self):
+        for name in ("papers", "review/index.local.html"):
+            link = self.project / name
+            link.parent.mkdir(exist_ok=True)
+            link.symlink_to(self.home)
+            self.assertIn("Linked path", self.cli(self.installer, "setup", success=False))
+            self.assertEqual([], list(self.home.iterdir()))
+            self.assertFalse((self.project / CODEX).exists())
+            link.unlink()
+
     @unittest.skipUnless(os.name == "posix", "symlink behavior")
     def test_linked_target_is_left_alone(self):
         (self.project / ".agents").symlink_to(self.home, target_is_directory=True)

@@ -25,17 +25,82 @@ FOLIO는 **연구 스킬 8개와 PDF 검토실**을 제공합니다. 선행연�
 
 ## Codex로 한 번에 설치하기
 
-연구 폴더를 만들 위치에서 Codex를 여세요. 아래 문단 전체를 복사해 **채팅창에 한 번만 붙여 넣으세요.**
+**1. 저장소는 직접 복제하세요.** 터미널에서 한 번 실행합니다.
 
-```text
-https://github.com/hyuki0003/FOLIO.git 저장소를 복제해 줘.
-README의 ‘첫 프로젝트 만들기’에 따라 현재 폴더 아래 my-research에
-Codex용 연구 스킬 8개와 오프라인 PDF 검토실 도구를 설치해 줘.
-기존 파일은 보존하고 첫 논문 my-study의 폴더와 기본 원고, 근거표를 만들어 줘.
-설치 상태를 점검한 뒤 작업 폴더의 전체 경로와 추가로 필요한 도구를 알려 줘.
+```sh
+git clone https://github.com/hyuki0003/FOLIO.git
+cd FOLIO
 ```
 
-설치가 끝나면 `my-research/`에서 Codex의 새 세션을 열고 [첫 대화](#첫-대화)로 이어가세요. Claude Code를 쓰거나 직접 설치하려면 [첫 프로젝트 만들기](#첫-프로젝트-만들기)를 참고하세요.
+**2. 복제한 폴더에서 Codex를 열고 아래 문단을 붙여 넣으세요.** Claude Code를 쓴다면 `Codex`를 `Claude Code`로 바꾸세요.
+
+```text
+README의 ‘첫 프로젝트 만들기’에 따라 이 저장소에 Codex용 FOLIO를 설정해 줘.
+현재 폴더 바로 아래에 papers/를 만들고 연구 스킬 8개를 점검해 줘.
+논문이 없어도 로컬 Folio Space가 열리는지 확인하고 열 수 있는 링크를 알려 줘.
+기존 파일은 보존하고 새 논문을 만들거나 연구를 시작하지 마.
+```
+
+**설치는 여기서 끝납니다.** 처음에는 `papers/`가 비어 있고, 브라우저에서 `review/index.local.html`을 열면 **Folio Space**에 등록된 원고가 없다는 안내가 표시됩니다. 논문을 시작할 때만 [첫 대화](#첫-대화)로 넘어가세요.
+
+## 첫 프로젝트 만들기
+
+위 요청으로 설정을 마쳤다면 이 단계는 건너뛰세요. 직접 설치할 때는 Python 3.10 이상과 Node.js 24를 준비하고, 복제한 저장소 루트에서 사용하는 도구에 맞는 명령 하나를 실행하세요.
+
+### Codex
+
+```sh
+python3 -B skills/portable.py setup --client codex
+```
+
+### Claude Code
+
+```sh
+python3 -B skills/portable.py setup --client claude
+```
+
+설치 결과에서 연구 스킬 8개의 `OK`와 Folio Space의 로컬 주소를 확인하세요. [PDF 출력 등에 필요한 도구](skills/README.md#단계별-준비물)는 해당 기능을 쓸 때 준비해도 됩니다. [문헌 검색과 Zotero MCP](skills/README.md#문헌-검색과-zotero-mcp)의 서버 코드도 포함됩니다.
+
+<details>
+<summary><strong>기존 프로젝트에 연구 스킬만 추가하기</strong></summary>
+
+기존 프로젝트의 경로를 지정해 필요한 스킬만 설치할 수 있습니다. 아래 예시는 독립 심사 스킬을 추가합니다.
+
+```sh
+python3 -B skills/portable.py install /path/to/project --client codex --only paper-review
+```
+
+전체 스킬이 필요하면 `--only paper-review`를 빼고, 오프라인 검토실 파일도 필요하면 `--with-reader`를 추가하세요. 설치기는 같은 파일을 건너뛰고 내용이 다른 파일은 덮어쓰지 않습니다. [설치 옵션 보기](skills/README.md#기존-프로젝트에-설치하기)
+
+</details>
+
+## 첫 대화
+
+**새 논문을 시작할 때** 저장소 루트에서 새 세션을 열고 논문 ID와 연구 질문을 알려 주세요. 논문마다 `papers/` 아래에 독립된 하위 폴더가 생깁니다. 예를 들어 `my-study`와 `second-study`는 다음처럼 나뉩니다.
+
+```text
+papers/
+├── my-study/
+└── second-study/
+```
+
+ID는 영문 소문자와 숫자를 쓰고 단어를 하이픈으로 구분하세요. 다음 예시는 `my-study` 한 편만 시작합니다. Claude Code에서는 `$research-setup` 대신 `/research-setup`을 사용하세요.
+
+```text
+$research-setup my-study라는 새 논문을 시작해 줘.
+총 학습 시간이 같다면 나눠서 공부한 사람이 한 번에 공부한 사람보다
+일주일 뒤에 더 많이 기억할까?
+첨부한 논문에서 총 학습 시간과 기억력 측정 시점을 대조해 줘.
+먼저 어떤 논문을 함께 비교할 수 있는지와 그 근거를 표로 보여 줘.
+연구 질문과 표는 논문 폴더에 남기고, 아직 본문은 쓰지 마.
+```
+
+**다음 대화에서 이어가기** · 같은 ID로 [연구 기록](skills/research-setup/references/workflow.md)을 읽고 이어서 작업할 수 있습니다.
+
+```text
+$research-setup my-study의 README.md와 review-notes.md를 읽고,
+지난번에 비교를 보류한 논문부터 다시 확인해 줘.
+```
 
 ## 지금 가진 자료로 시작하기
 
@@ -50,72 +115,6 @@ Codex용 연구 스킬 8개와 오프라인 PDF 검토실 도구를 설치해 �
 | [원고와 투고 템플릿](#저널과-학회-양식-지원) | my-study를 첨부한 저널 양식에 맞춰 줘. 본문과 수치는 유지하고 PDF와 Overleaf용 ZIP을 만들어 줘. |
 | [검토할 초안](#검토실에서-수정-요청하기) | my-study의 최신 PDF와 소스로 오프라인 검토실을 만들어 줘. |
 | [심사용 원고](#독립-심사와-재심) | my-study의 현재 판본을 네 명이 독립 심사해 줘. 원고는 그대로 두고 보고서만 남겨 줘. |
-
-## 첫 프로젝트 만들기
-
-**Git과 Python 3.10 이상**을 준비하세요. Codex와 Claude Code 중 하나를 골라 터미널에서 실행합니다. `my-study`는 원하는 논문 ID로 바꿔도 됩니다. ID에는 영문 소문자와 숫자를 쓰고 단어는 하이픈으로 구분합니다.
-
-### Codex
-
-```sh
-git clone https://github.com/hyuki0003/FOLIO.git
-mkdir my-research
-python3 -B FOLIO/skills/portable.py install my-research --client codex --with-reader
-cd my-research
-python3 -B .agents/skills/research-setup/scripts/project.py check
-python3 -B .agents/skills/research-setup/scripts/project.py init my-study
-```
-
-<details>
-<summary><strong>Claude Code로 시작하기</strong></summary>
-
-```sh
-git clone https://github.com/hyuki0003/FOLIO.git
-mkdir my-research
-python3 -B FOLIO/skills/portable.py install my-research --client claude --with-reader
-cd my-research
-python3 -B .claude/skills/research-setup/scripts/project.py check
-python3 -B .claude/skills/research-setup/scripts/project.py init my-study
-```
-
-이후 터미널 명령의 `.agents/skills`는 `.claude/skills`로, 대화에서 `$research-setup`처럼 표시한 스킬은 `/research-setup`으로 바꿔 사용하세요.
-
-</details>
-
-<details>
-<summary><strong>기존 프로젝트에 추가하거나 심사 기능만 설치하기</strong></summary>
-
-이미 복제한 `FOLIO/`의 상위 폴더에서 실행하세요. `my-research`는 기존 프로젝트 경로로 바꿉니다. 아래 명령은 Codex에 심사 스킬만 추가합니다.
-
-```sh
-python3 -B FOLIO/skills/portable.py install my-research --client codex --only paper-review
-```
-
-전체 스킬이 필요하면 `--only paper-review`를 빼고, 오프라인 검토실도 필요하면 `--with-reader`를 추가하세요. 설치기는 같은 파일을 건너뛰고, 내용이 다른 파일이 있으면 복사 전에 해당 경로를 알려 줍니다. [설치 옵션 보기](skills/README.md#기존-프로젝트에-설치하기)
-
-</details>
-
-전체 설치가 끝나면 `check`에서 스킬 8개에 `OK`가 표시됩니다. `FOLIO/`에는 배포 도구가, 그 옆 `my-research/papers/my-study/`에는 빈 근거표와 기본 LaTeX 원고가 생깁니다. PDF 출력과 검토실에 쓰는 [추가 도구](skills/README.md#단계별-준비물)는 해당 단계에서 준비해도 됩니다.
-
-### 첫 대화
-
-`my-research/`에서 Codex 또는 Claude Code의 새 세션을 여세요. 아래 예시의 질문을 바꿔 **채팅창**에 붙여 넣고, 사용 중인 서비스에 공유해도 되는 자료만 첨부하세요.
-
-```text
-my-study에서 이 질문을 조사하고 싶어.
-총 학습 시간이 같다면 나눠서 공부한 사람이 한 번에 공부한 사람보다
-일주일 뒤에 더 많이 기억할까?
-첨부한 논문에서 총 학습 시간과 기억력 측정 시점을 대조해 줘.
-먼저 어떤 논문을 함께 비교할 수 있는지와 그 근거를 표로 보여 줘.
-연구 질문과 표는 논문 폴더에 남기고, 아직 원고는 쓰지 마.
-```
-
-**다음 대화에서 이어가기** · [연구 기록](skills/research-setup/references/workflow.md)은 논문별 폴더에 남습니다. 새 논문을 시작할 때만 다른 ID로 `init`을 실행하세요.
-
-```text
-$research-setup my-study의 README.md와 review-notes.md를 읽고,
-지난번에 비교를 보류한 논문부터 다시 확인해 줘.
-```
 
 ## 연구 진행하기
 
@@ -231,7 +230,7 @@ $paper-writing my-study의 근거표와 분석 보고서로 영문 원고를 작
 
 출력물은 `papers/my-study/exports/`에 있습니다. **`preview.pdf`**로 페이지와 인용을 확인하고 **`source.zip`**을 Overleaf의 새 프로젝트로 가져올 수 있습니다. GitHub에 커밋해도 기존 Overleaf 프로젝트가 자동으로 갱신되지는 않습니다. [기존 프로젝트에 반영하는 방법](tools/README.md)을 참고하세요.
 
-직접 출력하려면 `my-research/`에서 실행하세요. 기본 빌드에는 pdfLaTeX가 필요하며, 인용 처리에 BibTeX를 사용합니다.
+직접 출력하려면 저장소 루트에서 실행하세요. 기본 빌드에는 pdfLaTeX가 필요하며, 인용 처리에 BibTeX를 사용합니다. Claude Code에서는 `.agents/skills`를 `.claude/skills`로 바꾸세요.
 
 ```sh
 python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
@@ -254,15 +253,14 @@ python3 -B .agents/skills/paper-writing/scripts/export.py papers/my-study
 
 ## 검토실에서 수정 요청하기
 
-`--with-reader`로 설치한 오프라인 검토실에서는 의견이 **해당 브라우저에만 저장됩니다.** 의견을 대화로 전달해야 원고를 수정할 수 있습니다.
+설치할 때 만든 **Folio Space**에서 등록한 원고를 검토합니다. 의견은 **해당 브라우저에만 저장됩니다.** 내보낸 의견을 대화에 첨부해 수정을 요청하세요.
 
 ### 검토실 만들기
 
-Git, Poppler, Node.js 24가 필요합니다. **검토용 HTML은 GitHub에 올리지 않고도 만들 수 있습니다.**
+**첫 원고를 준비한 뒤** “`my-study`를 Folio Space에 등록하고 검토실을 열어 줘”라고 요청하세요. 직접 등록하려면 Git, Poppler, Node.js 24를 준비하세요.
 
-1. `my-research/`가 Git 저장소인지 확인합니다. 새 폴더라면 그 안에서 `git init -b main`을 한 번 실행하세요.
-2. [원고와 출력물을 함께 커밋](review/README.md#첫-원고-등록하기)합니다. PDF와 ZIP을 이미 만들었다면 등록 안내의 출력 단계는 건너뛰세요.
-3. `review/catalog.json`에 본인의 저장소와 원고를 등록합니다. 기존 목록이 있으면 `papers`에 새 항목만 추가하세요.
+1. [개인 작업 저장소에 원고와 출력물을 함께 커밋](review/README.md#첫-원고-등록하기)합니다. PDF와 ZIP을 이미 만들었다면 출력 단계는 건너뛰세요.
+2. `review/catalog.json`에 본인의 저장소와 원고를 등록합니다. 기존 목록이 있으면 `papers`에 새 항목만 추가하세요.
 
 <details>
 <summary><strong>첫 원고의 review/catalog.json 예시</strong></summary>
@@ -280,17 +278,17 @@ Git, Poppler, Node.js 24가 필요합니다. **검토용 HTML은 GitHub에 올�
 
 </details>
 
-`my-research/`에서 다음 세 명령으로 현재 커밋의 검토실을 만드세요.
+저장소 루트에서 다음 세 명령으로 Folio Space를 갱신하세요.
 
 ```sh
 python3 -B review/pin.py my-study --ref HEAD --write
 python3 -B review/build.py --out review/library.json
-node review/assemble.mjs --html papers/my-study/exports/review.html
+node review/assemble.mjs --html review/index.local.html
 ```
 
 ### 의견을 표시하고 개정본 받기
 
-브라우저에서 `papers/my-study/exports/review.html`을 엽니다. 수정 범위에 맞춰 의견을 남기세요.
+브라우저에서 `review/index.local.html`을 열거나 기존 탭을 새로고침하세요. 수정 범위에 맞춰 의견을 남기세요.
 
 | 수정 범위 | 검토실에서 할 일 | 예시 |
 |---|---|---|

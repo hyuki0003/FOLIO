@@ -1,11 +1,13 @@
 ---
 name: research-setup
-description: "Folio에서 새 연구를 시작하거나 진행 중인 논문을 이어 간다. 환경과 근거를 확인하고 요청 범위에 맞춰 설계·실험·분석·집필·심사를 연결한다. Use for first-run setup, portability checks, resuming a paper or coordinating an end-to-end research request."
+description: "Folio의 연구 환경과 Folio Space를 준비하거나 사용자가 요청한 논문 작업을 시작하고 이어 간다. Use for local setup, portability checks, resuming a paper or coordinating an end-to-end research request."
 ---
 
 # 연구 환경과 새 논문 준비
 
 프로젝트 루트에서 작업한다. 아래 `$skill`은 이 파일이 있는 `research-setup` 디렉터리의 실제 경로다. 사용자가 원하는 단계에 필요한 도구만 확인한다.
+
+**설치만 요청받은 경우** 사용자가 복제한 FOLIO 루트에서 `python3 -B skills/portable.py setup --client codex`를 실행한다. Claude Code에서는 `--client claude`를 쓴다. 새로 설치했다면 `papers/`가 비어 있고 `review/index.local.html`에서 Folio Space의 빈 목록이 열리는지 확인한다. 기존 자료와 등록 목록은 유지한다. 작업 경로, 검토실을 여는 링크, 점검 결과를 알려 주고 종료한다. `init`, 논문 생성·등록, 조사·실험·심사, 원격 배포를 수행하지 않는다.
 
 **여러 단계를 요청받았거나 기존 연구를 이어갈 때** [연구 진행과 인수인계](references/workflow.md)를 따른다. 논문별로 현재 자료와 마지막으로 검증한 판본을 확인한 뒤 요청한 범위에서 이어 간다. 각 단계의 해당 스킬을 읽고 실제 산출물을 다음 단계에 전달한다. 단독 문헌 조사, 분석, 집필이나 심사 요청은 해당 스킬로 바로 진행할 수 있다.
 
@@ -18,7 +20,7 @@ description: "Folio에서 새 연구를 시작하거나 진행 중인 논문을 
 
 ## 새 원고
 
-먼저 `papers/`에서 기존 논문과 사용자 지정 폴더를 확인한다. 이미 있는 원고를 이어 쓰면 해당 소스와 지침을 유지한다. 새 프로젝트가 요청되면 다음처럼 고유 ID로 시작한다.
+먼저 `papers/`에서 기존 논문과 사용자 지정 폴더를 확인한다. 이미 있는 원고를 이어 쓰면 해당 소스와 지침을 유지한다. 사용자가 새 논문을 시작해 달라고 요청했을 때만 다음처럼 논문별 고유 ID로 시작한다.
 
 ```sh
 python3 -B "$skill/scripts/project.py" init my-study
@@ -33,5 +35,3 @@ python3 -B "$skill/scripts/project.py" init my-study
 - `research-analysis`에서 직접 측정한 값, 직접 재현한 값과 문헌에서 인용할 값을 구분하고 원고의 주장별 근거를 대조한다.
 - 원고 집필, Folio 수정 지시 반영과 저자 답변은 `paper-writing`에서 진행한다.
 - 독립 심사, 심사자별 보고서 검증과 재심은 `paper-review`에서 진행한다.
-
-환경 준비만 요청받았다면 실제 조사·실험·심사·배포를 시작하지 않는다.

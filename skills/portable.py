@@ -1,11 +1,16 @@
-"""Install Folio skills into a project or copy the shareable files to a new folder."""
+"""Prepare Folio Space, install selected skills, or share a portable kit."""
 
 import argparse
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CODEX = Path(".agents/skills")
+CLIENTS = {"codex": CODEX, "claude": Path(".claude/skills")}
 CONTENTS = {
     "research-setup": ["scripts/project.py", "references/workflow.md"],
     "research-integrations": [
@@ -52,7 +57,7 @@ def install(target, client, reader, only=None):
     if not target.is_dir():
         raise ValueError(f"Choose an existing project folder: {target}")
     target = target.resolve()
-    folder = CODEX if client == "codex" else Path(".claude/skills")
+    folder = CLIENTS[client]
     # In a full Folio checkout Codex already reads this very directory.
     already_linked = (target / folder).is_symlink() and (target / folder).resolve() == ROOT
     planned = {}
@@ -81,7 +86,47 @@ def install(target, client, reader, only=None):
     selection = only or f"{len(CONTENTS)} skills"
     print(f"{len(planned)} files added. {selection} ready in {target / folder}")
     if reader:
-        print("Offline reader files ready. Configure review/catalog.json for your own paper.")
+        print("Offline reader files ready.")
+
+
+def setup(client):
+    """Prepare the current checkout without starting a paper or replacing a reader."""
+    root = Path.cwd()
+    papers = local_file(root, Path("papers"))
+    catalog = local_file(root, Path("review/catalog.json"))
+    library = local_file(root, Path("review/library.json"))
+    page = local_file(root, Path("review/index.local.html"))
+    if papers.exists() and not papers.is_dir():
+        raise ValueError(f"Expected a folder: {papers}")
+    for path in (catalog, library, page):
+        if path.exists() and not path.is_file():
+            raise ValueError(f"Expected a file: {path}")
+    if not page.exists() and not shutil.which("node"):
+        raise ValueError("Folio Space needs Node.js. Install Node.js 24 and run setup again.")
+
+    install(root, client, reader=True)
+    papers.mkdir(exist_ok=True)
+    if not page.exists():
+        # Build from the registered catalog only. Keep any previous library intact.
+        with tempfile.TemporaryDirectory(dir=page.parent) as tmp:
+            data = Path(tmp) / "library.json"
+            html = Path(tmp) / "index.local.html"
+            subprocess.run([sys.executable, "-B", "review/build.py", "--out", data], check=True)
+            subprocess.run(["node", "review/assemble.mjs", "--html", html], check=True,
+                           env={**os.environ, "FOLIO_LIBRARY": str(data)}, stdout=subprocess.DEVNULL)
+            if not catalog.exists():
+                with catalog.open("x", encoding="utf-8") as f:
+                    f.write('{"repository":"","papers":[]}\n')
+            if not library.exists():
+                with library.open("xb") as f:
+                    f.write(data.read_bytes())
+            with page.open("xb") as f:
+                f.write(html.read_bytes())
+    check = CLIENTS[client] / "research-setup/scripts/project.py"
+    subprocess.run([sys.executable, "-B", check, "check"], check=True)
+    print("Workspace", root)
+    print("Papers", papers)
+    print("Folio Space", page.as_uri())
 
 
 def share(target):
@@ -100,9 +145,11 @@ def share(target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True, dest="action")
+    workspace = commands.add_parser("setup", help="Prepare papers/ and local Folio Space here without starting a paper.")
+    workspace.add_argument("--client", choices=CLIENTS, default="codex")
     deploy = commands.add_parser("install", help="Install into one project without overwriting existing files.")
     deploy.add_argument("project", type=Path)
-    deploy.add_argument("--client", choices=("codex", "claude"), default="codex")
+    deploy.add_argument("--client", choices=CLIENTS, default="codex")
     deploy.add_argument("--only", choices=CONTENTS, help="Install one skill without changing its siblings.")
     deploy.add_argument("--with-reader", action="store_true", help="Also copy the offline reader build files.")
     copy = commands.add_parser("share", help="Create a standalone skills folder at a new path.")
@@ -111,11 +158,13 @@ def main():
     if sys.version_info < (3, 10):
         parser.exit(1, "Use Python 3.10 or newer.\n")
     try:
-        if args.action == "install":
+        if args.action == "setup":
+            setup(args.client)
+        elif args.action == "install":
             install(args.project, args.client, args.with_reader, args.only)
         else:
             share(args.folder)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"{exc}\n")
 
 

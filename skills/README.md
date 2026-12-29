@@ -6,7 +6,7 @@
 
 | 할 일 | Codex에서 호출 | Claude Code에서 호출 | 주요 결과 |
 |---|---|---|---|
-| 도구 확인과 논문 폴더 준비 | [`$research-setup`](research-setup/SKILL.md) | `/research-setup` | 연구 질문, 검색 이력, 근거표, 최소 원고 |
+| 연구 환경과 검토실 준비 | [`$research-setup`](research-setup/SKILL.md) | `/research-setup` | 설치 상태, `papers/`, 로컬 Folio Space |
 | 문헌 검색과 근거 확인 | [`$research-integrations`](research-integrations/SKILL.md) | `/research-integrations` | 원문 위치, 비교 조건, 한계, BibTeX |
 | 연구 설계와 검토 | [`$research-planning`](research-planning/SKILL.md) | `/research-planning` | 연구 질문, 가설·반증 조건, 분할 점검, 분석 계획과 해시 |
 | 원문 기반 실험 재현·이식 | [`$paper-reproduction`](paper-reproduction/SKILL.md) | `/paper-reproduction` | 미명시 설정과 결정 기록, 실제 실행 결과의 출처 |
@@ -17,22 +17,21 @@
 
 ## 새 프로젝트에서 바로 시작하기
 
-터미널에서 **`skills/` 폴더가 보이는 상위 폴더**를 엽니다. `skills/portable.py`가 있는지 확인하고 아래 명령을 실행하세요. Python 3.10 이상이 필요합니다.
+터미널에서 **`skills/` 폴더가 보이는 상위 폴더**를 엽니다. Python 3.10 이상과 Node.js 24를 준비하고 아래 명령을 실행하세요. Claude Code에서는 `--client claude`를 사용합니다.
 
 ```sh
-mkdir ../my-research
-python3 -B skills/portable.py install ../my-research --client codex --with-reader
-cd ../my-research
-python3 -B .agents/skills/research-setup/scripts/project.py check
+python3 -B skills/portable.py setup --client codex
 ```
 
-Claude Code를 쓰면 두 번째 줄에서 `--client claude`를 사용하고, 마지막 줄에서 `.agents/skills`를 `.claude/skills`로 바꾸세요. 전체 설치 후 여덟 스킬의 이름 옆에 `OK`가 표시됩니다. 필요한 외부 도구는 [단계별 준비물](#단계별-준비물)에서 확인할 수 있습니다.
+스킬 8개의 `OK`와 Folio Space의 로컬 주소를 확인하세요. 처음 설치하면 현재 폴더 바로 아래에 빈 `papers/`가 생기고 `review/index.local.html`에서 빈 검토실을 열 수 있습니다. 설정을 다시 실행해도 기존 원고와 등록 목록은 유지됩니다. [단계별 준비물](#단계별-준비물)
 
-새로 만든 `my-research` 폴더에서 Codex 또는 Claude Code의 새 세션을 엽니다. Claude Code에서는 아래 첫 단어를 `/research-setup`으로 바꿉니다. `my-study`는 논문에 붙일 고유한 이름입니다.
+### 새 논문을 시작할 때
+
+논문 작업을 시작할 때만 같은 폴더에서 새 세션을 열고 다음처럼 요청하세요. `my-study`는 논문 ID입니다. 새 논문은 `papers/<논문 ID>/`에 각각 보관합니다. Claude Code에서는 아래 첫 단어를 `/research-setup`으로 바꿉니다.
 
 ```text
-$research-setup 지금 이 프로젝트에서 할 수 있는 연구 단계를 확인해 줘.
-논문 ID는 my-study야. 논문 폴더와 검색 기록, 근거표를 준비해 줘.
+$research-setup my-study라는 새 논문을 시작해 줘.
+논문 폴더와 검색 기록, 근거표를 준비해 줘.
 기존 파일은 유지하고 외부 서비스에는 올리지 마.
 ```
 
@@ -118,7 +117,16 @@ skills/
 | 오프라인 HTML 생성 | 로컬 Git 커밋, Poppler의 `pdftotext`와 `pdftocairo`, Node.js 24 | PDF와 심사 기록은 개별 파일로 읽을 수 있습니다. 완성된 HTML은 브라우저에서 엽니다. |
 | 독립 심사 | 서로의 대화를 볼 수 없는 네 심사자 또는 세션 | 단독 점검과 심사 자료 준비가 가능합니다. |
 
-**계정은 각자 연결합니다.** 키와 개인 설정을 공유하지 마세요. 검색 결과와 서비스 이용 한도는 계정에 따라 달라집니다. 기본 문헌 저장 경로는 `~/.local/share/folio-research/`입니다. 프로젝트마다 구분하려면 작업을 시작하기 전에 `FOLIO_RESEARCH_HOME`을 별도 개인 경로로 지정합니다. [문헌 도구 안내](research-integrations/SKILL.md)에서 Zotero와 선택적 MCP 서버 설정을 확인할 수 있습니다. GitHub·Drive·Overleaf와 검토실 접근 권한은 각 프로젝트에서 관리합니다.
+## 문헌 검색과 Zotero MCP
+
+배포본에 [논문 검색 MCP](research-integrations/scripts/literature_mcp.py)와 [Zotero MCP](research-integrations/scripts/zotero_mcp.py)가 들어 있습니다. `setup`은 스킬을 준비합니다. MCP로 호출하려면 사용하는 클라이언트에 아래 두 서버를 별도로 등록하세요. 명령은 저장소 루트를 기준으로 합니다.
+
+| 서버 | 표준 입출력 실행 명령 | 기능 |
+|---|---|---|
+| `literature` | `python3 -B skills/research-integrations/scripts/literature_mcp.py` | 논문 검색, 출판본 확인, 원문 읽기, 학회·저널 조회, URL 내용 확인 |
+| `zotero` | `python3 -B skills/research-integrations/scripts/zotero_mcp.py serve` | 서재 검색, 항목·원문·컬렉션 조회, BibTeX 내보내기, 문헌 추가 |
+
+**계정은 각자 연결합니다.** [문헌 도구 안내](research-integrations/SKILL.md)에 환경 변수와 CLI 사용법이 있습니다. 기본 문헌 저장 경로는 `~/.local/share/folio-research/`입니다. 프로젝트마다 구분하려면 `FOLIO_RESEARCH_HOME`을 별도 개인 경로로 지정하세요. 키와 개인 설정은 저장소에 올리지 마세요.
 
 **오프라인 사용 시 주의** · 문헌·Zotero 명령의 하위 명령 뒤에 `--help`를 붙이면 검색어로 처리될 수 있습니다. 예를 들어 `lit_search.py search --help`는 OpenAlex에 요청을 보냅니다. 사용법은 위 문헌 도구 안내에서 확인하세요. 로컬 점검에는 `project.py check`, `lit_search.py venues list`와 `lit_search.py read "file:/경로/논문.pdf"`를 사용합니다. 환경 점검은 실행 파일의 유무를 표시합니다. 버전은 `node --version` 등으로 확인하세요.
 
@@ -261,7 +269,7 @@ python3 -B "$skill/scripts/export.py" "$paper"
 브라우저에서 문장에 빨간 부분 지시를 넣고 문단을 드래그해 리뷰할 수 있습니다. 결과를 Markdown 또는 JSON으로 내보내 원고 작성자에게 전달합니다. **초기 설정은 한 번**, 원고 커밋 지정과 빌드는 새 판본을 만들 때마다 진행합니다.
 
 1. `review/`가 있는 프로젝트에서 `my-study`의 원고와 `exports/preview.pdf`, `exports/source.zip`을 로컬 Git에 함께 커밋합니다. GitHub 링크를 사용할 경우 자신의 저장소에 같은 커밋이 있어야 합니다. HTML 생성 자체에는 원격 푸시가 필요하지 않습니다.
-2. 새 프로젝트에서는 `review/catalog.json`을 다음처럼 만듭니다. `owner/repository`는 자신의 GitHub 저장소 이름으로 바꿉니다. 기존 카탈로그에는 `papers` 배열에 해당 항목만 추가하세요. `outline`에는 페이지별 제목을 적을 수 있습니다.
+2. 첫 논문을 등록할 때 `review/catalog.json`을 다음처럼 채웁니다. `owner/repository`는 자신의 GitHub 저장소 이름으로 바꿉니다. 기존 카탈로그에는 `papers` 배열에 해당 항목만 추가하세요. `outline`에는 페이지별 제목을 적을 수 있습니다.
 
 ```json
 {
@@ -277,10 +285,10 @@ python3 -B "$skill/scripts/export.py" "$paper"
 ```sh
 python3 -B review/pin.py my-study --ref HEAD --write
 python3 -B review/build.py --out review/library.json
-node review/assemble.mjs --html papers/my-study/exports/review.html
+node review/assemble.mjs --html review/index.local.html
 ```
 
-4. `papers/my-study/exports/review.html`을 브라우저에서 엽니다. **부분 지시**로 삽입점을 고르거나 문단을 드래그해 **리뷰 남기기**를 선택합니다. 저장한 뒤 **지시와 리뷰 → 내보내기**에서 Markdown 또는 JSON을 받습니다. 의견은 이 브라우저에 저장되므로 파일을 넘기기 전에 내보내세요.
+4. `review/index.local.html`을 열거나 새로고침합니다. **부분 지시**로 삽입점을 고르거나 문단을 드래그해 **리뷰 남기기**를 선택합니다. 저장한 뒤 **지시와 리뷰 → 내보내기**에서 Markdown 또는 JSON을 받습니다. 의견은 이 브라우저에 저장되므로 파일을 넘기기 전에 내보내세요.
 5. 내보낸 파일을 대화에 첨부하고 “`$paper-writing my-study의 원문과 버전을 확인하고 첨부한 수정 지시를 반영해 줘. 수정 위치와 보류 사유를 알려 줘.`”라고 요청합니다. 수정본을 확인한 뒤 반영된 의견을 해당 브라우저에서 지웁니다.
 
 ## 독립 심사와 재심
