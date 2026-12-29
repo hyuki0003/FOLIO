@@ -1,4 +1,4 @@
 interface:
   display_name: "연구 환경과 Folio Space 준비"
-  short_description: "연구 도구와 Folio Space를 준비하고 설치 상태를 확인합니다"
-  default_prompt: "$research-setup 연구 도구와 Folio Space를 준비하고 설치 상태만 알려 줘. 논문 작업은 시작하지 마."
+  short_description: "연구 스킬과 검토실을 준비하고 프로젝트의 문헌 검색과 Zotero MCP를 점검합니다"
+  default_prompt: "$research-setup 연구 스킬 8개와 Folio Space를 준비하고 논문 검색과 Zotero MCP를 이 프로젝트에만 등록해 줘. 기존 설정을 보존하고 연결 상태와 필요한 승인만 알려 줘. 논문은 시작하지 마."

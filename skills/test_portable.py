@@ -12,6 +12,11 @@ from pathlib import Path
 
 from portable import CODEX, CONTENTS, READER, ROOT
 
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
+
 
 class PortableKit(unittest.TestCase):
     def setUp(self):
@@ -84,6 +89,7 @@ class PortableKit(unittest.TestCase):
         self.assertTrue((self.project / "review/build.py").is_file())
         self.assertFalse((self.project / "review/catalog.json").exists())
         self.assertFalse((self.project / "papers").exists())
+        self.assertFalse((self.project / ".codex/config.toml").exists())
         self.assertFalse((self.project / ".mcp.json").exists())
         self.assertFalse((self.project / ".claude/settings.json").exists())
 
@@ -116,6 +122,113 @@ class PortableKit(unittest.TestCase):
                 self.assertIn(page.as_uri(), result)
                 self.assertIn("Folio Space", page.read_text(encoding="utf-8"))
                 self.assertNotIn("<!--papers-->", page.read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
+    def test_setup_mcp_registers_only_the_selected_client_once(self):
+        self.env.update(S2_API_KEY="fixture-secret", ZOTERO_API_KEY="fixture-secret")
+        for client, prefix in [("codex", CODEX), ("claude", Path(".claude/skills"))]:
+            with self.subTest(client=client):
+                self.project = self.root / f"{client} 연구"
+                self.project.mkdir()
+                args = (self.installer, "setup", "--client", client, "--with-mcp")
+                output = self.cli(*args)
+                codex, claude = self.project / ".codex/config.toml", self.project / ".mcp.json"
+                config, other = (codex, claude) if client == "codex" else (claude, codex)
+                self.assertFalse(other.exists())
+                data = config.read_text(encoding="utf-8")
+                self.assertNotIn("fixture-secret", output + data)
+                scripts = self.project.resolve() / prefix / "research-integrations/scripts"
+                expected = {}
+                for name, extra, count in [("literature", [], 5), ("zotero", ["serve"], 6)]:
+                    self.assertRegex(output, rf"MCP {name}\b.*{count}개")
+                    script = scripts / f"{name}_mcp.py"
+                    self.assertTrue(script.is_file())
+                    expected[name] = {"command": sys.executable, "args": ["-E", "-X", "utf8", "-B", str(script), *extra]}
+                if client == "claude":
+                    servers = json.loads(data)["mcpServers"]
+                    for name in expected:
+                        self.assertEqual(servers[name].pop("type"), "stdio")
+                    self.assertEqual(expected, servers)
+                elif tomllib is not None:
+                    servers = tomllib.loads(data)["mcp_servers"]
+                    self.assertIn("S2_API_KEY", servers["literature"].pop("env_vars"))
+                    self.assertIn("ZOTERO_API_KEY", servers["zotero"].pop("env_vars"))
+                    self.assertEqual(expected, servers)
+                else:
+                    for name in expected:
+                        self.assertIn(f"[mcp_servers.{name}]", data)
+                before = config.read_bytes(), config.stat().st_mtime_ns
+                self.cli(*args)
+                self.assertEqual(before, (config.read_bytes(), config.stat().st_mtime_ns))
+                self.assertEqual([], list((self.project / "papers").iterdir()))
+                self.assertEqual([], list(self.home.iterdir()))
+
+    @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
+    def test_setup_mcp_preserves_claude_settings_and_existing_server(self):
+        config = self.project / ".mcp.json"
+        existing = {"custom": True, "mcpServers": {"other": {"command": "keep"},
+                                                  "literature": {"command": "mine", "args": ["local"]}}}
+        config.write_text(json.dumps(existing), encoding="utf-8")
+        output = self.cli(self.installer, "setup", "--client", "claude", "--with-mcp")
+        self.assertIn("기존 동명 설정 유지", output)
+        updated = json.loads(config.read_text(encoding="utf-8"))
+        self.assertEqual("serve", updated["mcpServers"].pop("zotero")["args"][-1])
+        self.assertEqual(existing, updated)
+
+    @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
+    def test_setup_mcp_preserves_codex_comments_and_existing_server(self):
+        config = self.project / ".codex/config.toml"
+        config.parent.mkdir()
+        existing = '# my settings\nmodel = "custom"\n\n[mcp_servers.zotero]\ncommand = "mine"\n'
+        config.write_text(existing, encoding="utf-8")
+        self.cli(self.installer, "setup", "--client", "codex", "--with-mcp")
+        updated = config.read_text(encoding="utf-8")
+        if tomllib is not None:
+            self.assertIn(existing, updated)
+            settings = tomllib.loads(updated)
+            self.assertEqual(sys.executable, settings["mcp_servers"].pop("literature")["command"])
+            self.assertEqual(tomllib.loads(existing), settings)
+        else:
+            self.assertEqual(existing, updated)
+
+    @unittest.skipUnless(os.name == "posix", "symlink behavior")
+    def test_setup_mcp_rejects_linked_config_files(self):
+        for client, filename, contents in [("codex", ".codex/config.toml", "# private\n"),
+                                           ("claude", ".mcp.json", "{}\n")]:
+            with self.subTest(client=client):
+                target = self.home / client
+                target.write_text(contents, encoding="utf-8")
+                link = self.project / filename
+                link.parent.mkdir(exist_ok=True)
+                link.symlink_to(target)
+                self.assertIn("Linked path", self.cli(self.installer, "setup", "--client", client,
+                                                      "--with-mcp", success=False))
+                self.assertTrue(link.is_symlink())
+                self.assertEqual(contents, target.read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
+    def test_registered_mcp_uses_utf8_on_legacy_consoles(self):
+        self.cli(self.installer, "setup", "--client", "claude", "--with-mcp")
+        servers = json.loads((self.project / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
+        query = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}) + "\n"
+        for encoding in ("cp949", "cp1252"):
+            self.env["PYTHONIOENCODING"] = encoding
+            for name, count in [("literature", 5), ("zotero", 6)]:
+                with self.subTest(encoding=encoding, server=name):
+                    reply = json.loads(self.cli(*servers[name]["args"], stdin=query))
+                    self.assertEqual(count, len(reply["result"]["tools"]))
+
+    @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
+    def test_setup_mcp_keeps_ambiguous_settings_private(self):
+        config = self.project / ".mcp.json"
+        for contents in ['["secret-value"]', '{"private": "secret-value",', '{"mcpServers": [], "private": "secret-value"}',
+                         '{"mcpServers": {"a": "secret-value"}, "mcpServers": {}}']:
+            with self.subTest(contents=contents):
+                config.write_text(contents, encoding="utf-8")
+                error = self.cli(self.installer, "setup", "--client", "claude", "--with-mcp", success=False)
+                self.assertNotIn("secret-value", error)
+                self.assertEqual(contents, config.read_text(encoding="utf-8"))
+                self.assertIn("기존 설정은 유지", error)
 
     @unittest.skipUnless(shutil.which("node"), "Folio Space needs Node.js")
     def test_setup_preserves_existing_manuscripts_and_space(self):

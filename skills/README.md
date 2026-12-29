@@ -6,7 +6,7 @@
 
 | 할 일 | Codex에서 호출 | Claude Code에서 호출 | 주요 결과 |
 |---|---|---|---|
-| 연구 환경과 검토실 준비 | [`$research-setup`](research-setup/SKILL.md) | `/research-setup` | 설치 상태, `papers/`, 로컬 Folio Space |
+| 연구 환경과 검토실 준비 | [`$research-setup`](research-setup/SKILL.md) | `/research-setup` | 스킬과 MCP 점검, `papers/`, 로컬 Folio Space |
 | 문헌 검색과 근거 확인 | [`$research-integrations`](research-integrations/SKILL.md) | `/research-integrations` | 원문 위치, 비교 조건, 한계, BibTeX |
 | 연구 설계와 검토 | [`$research-planning`](research-planning/SKILL.md) | `/research-planning` | 연구 질문, 가설·반증 조건, 분할 점검, 분석 계획과 해시 |
 | 원문 기반 실험 재현·이식 | [`$paper-reproduction`](paper-reproduction/SKILL.md) | `/paper-reproduction` | 미명시 설정과 결정 기록, 실제 실행 결과의 출처 |
@@ -20,10 +20,10 @@
 터미널에서 **`skills/` 폴더가 보이는 상위 폴더**를 엽니다. Python 3.10 이상과 Node.js 24를 준비하고 아래 명령을 실행하세요. Claude Code에서는 `--client claude`를 사용합니다.
 
 ```sh
-python3 -B skills/portable.py setup --client codex
+python3 -B skills/portable.py setup --client codex --with-mcp
 ```
 
-스킬 8개의 `OK`와 Folio Space의 로컬 주소를 확인하세요. 처음 설치하면 현재 폴더 바로 아래에 빈 `papers/`가 생기고 `review/index.local.html`에서 빈 검토실을 열 수 있습니다. 설정을 다시 실행해도 기존 원고와 등록 목록은 유지됩니다. [단계별 준비물](#단계별-준비물)
+스킬 8개의 `OK`, [MCP 등록 결과](#문헌-검색과-zotero-mcp)와 Folio Space의 로컬 주소를 확인하세요. 처음 설치하면 현재 폴더 바로 아래에 빈 `papers/`가 생기고 `review/index.local.html`에서 빈 검토실을 열 수 있습니다. 설정을 다시 실행해도 기존 원고와 등록 목록은 유지됩니다. MCP 등록을 생략하려면 `--with-mcp`를 빼세요. [단계별 준비물](#단계별-준비물)
 
 ### 새 논문을 시작할 때
 
@@ -50,8 +50,8 @@ python3 -B skills/portable.py install "/path/to/project" --client claude
 ```
 
 - [Codex 프로젝트 경로](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)는 `.agents/skills/`입니다. [Claude Code 프로젝트 경로](https://code.claude.com/docs/en/skills#choose-where-skills-load)는 `.claude/skills/`입니다. 설치 후 대상 프로젝트에서 새 세션을 엽니다.
-- `--with-reader`를 추가하면 오프라인 HTML을 만드는 `review/` 파일도 복사합니다. 위의 새 프로젝트 예시에서는 이 옵션을 사용합니다.
-- 설치기는 선택한 스킬과 검토실 파일만 복사합니다. 이 안내서와 설치 도구는 원래 `skills/` 폴더에 남습니다. 전역 설정, 훅, MCP 권한, 원격 저장소와 원고를 바꾸지 않습니다. 동일한 설치를 반복해도 같은 파일은 건너뜁니다. 다른 버전이나 불완전한 동명 스킬이 있으면 복사 전에 중단하고 충돌 경로를 표시합니다.
+- `--with-reader`를 추가하면 오프라인 HTML을 만드는 `review/` 파일도 복사합니다. `setup`에는 검토실 준비가 포함됩니다.
+- `install`은 선택한 스킬과 검토실 파일만 복사합니다. 이 안내서와 설치 도구는 원래 `skills/` 폴더에 남습니다. 전역 설정, 훅, MCP 권한, 원격 저장소와 원고를 바꾸지 않습니다. 동일한 설치를 반복해도 같은 파일은 건너뜁니다. 다른 버전이나 불완전한 동명 스킬이 있으면 복사 전에 중단하고 충돌 경로를 표시합니다.
 - 업데이트할 때에는 새로 받은 폴더의 파일과 프로젝트에 설치된 파일을 비교합니다. 개인 수정본은 보존하고 필요한 변경만 합칩니다. 이미 사용 중인 작업 폴더 전체를 다른 사람에게 전송하지 마세요.
 
 ### 기존 환경에 연구 기능 추가하기
@@ -119,14 +119,25 @@ skills/
 
 ## 문헌 검색과 Zotero MCP
 
-배포본에 [논문 검색 MCP](research-integrations/scripts/literature_mcp.py)와 [Zotero MCP](research-integrations/scripts/zotero_mcp.py)가 들어 있습니다. `setup`은 스킬을 준비합니다. MCP로 호출하려면 사용하는 클라이언트에 아래 두 서버를 별도로 등록하세요. 명령은 저장소 루트를 기준으로 합니다.
+`setup --with-mcp`는 선택한 앱의 **현재 프로젝트**에 [논문 검색 MCP](research-integrations/scripts/literature_mcp.py)와 [Zotero MCP](research-integrations/scripts/zotero_mcp.py)를 등록합니다. 각 서버에 도구 목록만 요청하므로 논문 검색이나 서재 접근 없이 `literature` 5개와 `zotero` 6개를 확인할 수 있습니다.
+
+| 앱 | 프로젝트 설정 파일 | 앱에서 연결 확인 |
+|---|---|---|
+| [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | `.codex/config.toml` | 신뢰한 프로젝트에서 `codex mcp list`로 등록을 확인하고 새 세션의 `/mcp`에서 두 서버의 도구를 확인합니다. |
+| [Claude Code](https://code.claude.com/docs/en/mcp#project-scope) | `.mcp.json` | `claude mcp list`로 상태를 확인합니다. `Pending approval`이면 프로젝트에서 Claude Code를 열어 서버를 검토하고 승인한 뒤 `/mcp`를 확인합니다. |
+
+**기존 설정이 있으면** 같은 이름의 서버는 유지하고 빠진 항목만 추가합니다. 기존 Codex 설정에 병합할 때는 Python 3.11 이상의 TOML 파서가 필요합니다. Python 3.10에서 등록이 보류되면 기존 파일을 보존한 채 Python 3.11 이상으로 같은 명령을 실행하세요. 전역 설정, 프로젝트 신뢰와 서버 승인 상태는 그대로 유지됩니다.
+
+**앱에서 서버가 보이지 않으면** 프로젝트를 다시 열고 설정 파일에서 실행 경로를 확인하세요. 설치기는 현재 Python과 설치된 스크립트의 절대 경로를 기록합니다. 아래는 저장소 루트에서 실행할 때의 상대 경로입니다.
 
 | 서버 | 표준 입출력 실행 명령 | 기능 |
 |---|---|---|
-| `literature` | `python3 -B skills/research-integrations/scripts/literature_mcp.py` | 논문 검색, 출판본 확인, 원문 읽기, 학회·저널 조회, URL 내용 확인 |
-| `zotero` | `python3 -B skills/research-integrations/scripts/zotero_mcp.py serve` | 서재 검색, 항목·원문·컬렉션 조회, BibTeX 내보내기, 문헌 추가 |
+| `literature` | `python3 -E -X utf8 -B skills/research-integrations/scripts/literature_mcp.py` | 논문 검색, 출판본 확인, 원문 읽기, 학회·저널 조회, URL 내용 확인 |
+| `zotero` | `python3 -E -X utf8 -B skills/research-integrations/scripts/zotero_mcp.py serve` | 서재 검색, 항목·원문·컬렉션 조회, BibTeX 내보내기, 문헌 추가 |
 
-**계정은 각자 연결합니다.** [문헌 도구 안내](research-integrations/SKILL.md)에 환경 변수와 CLI 사용법이 있습니다. 기본 문헌 저장 경로는 `~/.local/share/folio-research/`입니다. 프로젝트마다 구분하려면 `FOLIO_RESEARCH_HOME`을 별도 개인 경로로 지정하세요. 키와 개인 설정은 저장소에 올리지 마세요.
+**Zotero 서재 연결은 선택 사항입니다.** 데스크톱 앱에서 로컬 API를 켜고 `ZOTERO_LOCAL=1`을 설정하거나, 웹 서재의 `ZOTERO_USER_ID` 또는 `ZOTERO_GROUP_ID`와 필요한 권한의 `ZOTERO_API_KEY`를 앱 실행 환경에 설정하세요. 비밀 값은 대화나 저장소에 넣지 마세요.
+
+Codex용 기본 설정은 Zotero 인증 변수를 `zotero` 서버에만 전달합니다. 서재에 색인된 원문은 `zotero_item`으로 첨부 파일 키를 확인한 뒤 `zotero_fulltext`로 읽을 수 있습니다. [문헌 도구 안내](research-integrations/SKILL.md)에 다른 환경 변수와 CLI 사용법이 있습니다. 기본 문헌 저장 경로는 `~/.local/share/folio-research/`입니다. 프로젝트마다 구분하려면 `FOLIO_RESEARCH_HOME`을 별도 개인 경로로 지정하세요.
 
 **오프라인 사용 시 주의** · 문헌·Zotero 명령의 하위 명령 뒤에 `--help`를 붙이면 검색어로 처리될 수 있습니다. 예를 들어 `lit_search.py search --help`는 OpenAlex에 요청을 보냅니다. 사용법은 위 문헌 도구 안내에서 확인하세요. 로컬 점검에는 `project.py check`, `lit_search.py venues list`와 `lit_search.py read "file:/경로/논문.pdf"`를 사용합니다. 환경 점검은 실행 파일의 유무를 표시합니다. 버전은 `node --version` 등으로 확인하세요.
 

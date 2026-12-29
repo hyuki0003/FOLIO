@@ -15,7 +15,7 @@
   <a href="#독립-심사와-재심">독립 심사와 재심</a>
 </p>
 
-FOLIO는 **연구 스킬 8개와 PDF 검토실**을 제공합니다. 선행연구가 남긴 질문에 내 연구가 어디까지 답하는지 한 편의 논문으로 정리하세요.
+FOLIO는 **연구 스킬 8개, 논문 검색과 Zotero MCP, PDF 검토실**을 제공합니다. 선행연구가 남긴 질문에 내 연구가 어디까지 답하는지 한 편의 논문으로 정리하세요.
 
 1. **Codex 또는 Claude Code**에 질문과 자료를 건네고 문헌 조사, 분석, 집필을 요청합니다.
 2. **FOLIO 검토실**에서 내보낸 리뷰를 대화에 첨부해 원고 수정을 요청합니다.
@@ -36,12 +36,14 @@ cd FOLIO
 
 ```text
 README의 ‘첫 프로젝트 만들기’에 따라 이 저장소에 Codex용 FOLIO를 설정해 줘.
-현재 폴더 바로 아래에 papers/를 만들고 연구 스킬 8개를 점검해 줘.
-논문이 없어도 로컬 Folio Space가 열리는지 확인하고 열 수 있는 링크를 알려 줘.
-기존 파일은 보존하고 새 논문을 만들거나 연구를 시작하지 마.
+현재 폴더 바로 아래에 papers/를 만들고 연구 스킬 8개를 설치·점검해 줘.
+논문 검색과 Zotero MCP를 이 프로젝트에만 등록해 줘.
+두 서버의 연결 상태를 확인하고 내가 해야 할 승인이나 인증 절차를 알려 줘.
+논문이 없어도 로컬 Folio Space가 열리는지 확인하고 링크를 알려 줘.
+기존 파일과 설정은 보존하고 새 논문을 만들거나 연구를 시작하지 마.
 ```
 
-**설치는 여기서 끝납니다.** 처음에는 `papers/`가 비어 있고, 브라우저에서 `review/index.local.html`을 열면 **Folio Space**에 등록된 원고가 없다는 안내가 표시됩니다. 논문을 시작할 때만 [첫 대화](#첫-대화)로 넘어가세요.
+**설치는 여기서 끝납니다.** 처음에는 `papers/`가 비어 있고, 안내받은 링크를 열면 **Folio Space**에 등록된 원고가 없다고 표시됩니다. 앱에서 프로젝트 신뢰나 서버 승인을 요청하면 내용을 확인하세요. Zotero 서재는 사용할 때 본인 계정으로 연결하면 됩니다. 논문을 시작할 때만 [첫 대화](#첫-대화)로 넘어가세요.
 
 ## 첫 프로젝트 만들기
 
@@ -50,16 +52,18 @@ README의 ‘첫 프로젝트 만들기’에 따라 이 저장소에 Codex용 F
 ### Codex
 
 ```sh
-python3 -B skills/portable.py setup --client codex
+python3 -B skills/portable.py setup --client codex --with-mcp
 ```
 
 ### Claude Code
 
 ```sh
-python3 -B skills/portable.py setup --client claude
+python3 -B skills/portable.py setup --client claude --with-mcp
 ```
 
-설치 결과에서 연구 스킬 8개의 `OK`와 Folio Space의 로컬 주소를 확인하세요. [PDF 출력 등에 필요한 도구](skills/README.md#단계별-준비물)는 해당 기능을 쓸 때 준비해도 됩니다. [문헌 검색과 Zotero MCP](skills/README.md#문헌-검색과-zotero-mcp)의 서버 코드도 포함됩니다.
+설치 결과에서 연구 스킬 8개의 `OK`, 논문 검색 도구 5개, Zotero 도구 6개와 Folio Space 주소(`review/index.local.html`)를 확인하세요. 앱에서 서버가 보이지 않으면 [MCP 연결 확인과 계정 설정](skills/README.md#문헌-검색과-zotero-mcp)을 참고하세요.
+
+MCP 등록을 건너뛰려면 `--with-mcp`를 빼세요. [PDF 출력 등에 필요한 도구](skills/README.md#단계별-준비물)는 해당 기능을 쓸 때 준비해도 됩니다.
 
 <details>
 <summary><strong>기존 프로젝트에 연구 스킬만 추가하기</strong></summary>

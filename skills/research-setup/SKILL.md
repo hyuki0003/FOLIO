@@ -1,15 +1,21 @@
 ---
 name: research-setup
-description: "Folio의 연구 환경과 Folio Space를 준비하거나 사용자가 요청한 논문 작업을 시작하고 이어 간다. Use for local setup, portability checks, resuming a paper or coordinating an end-to-end research request."
+description: "FOLIO 설치, 프로젝트별 논문 검색·Zotero MCP 등록, Folio Space 준비와 논문 작업 시작·재개에 사용한다. Use for local research setup, MCP registration, resuming a paper or coordinating an end-to-end research request."
 ---
 
 # 연구 환경과 새 논문 준비
 
 프로젝트 루트에서 작업한다. 아래 `$skill`은 이 파일이 있는 `research-setup` 디렉터리의 실제 경로다. 사용자가 원하는 단계에 필요한 도구만 확인한다.
 
-**설치만 요청받은 경우** 사용자가 복제한 FOLIO 루트에서 `python3 -B skills/portable.py setup --client codex`를 실행한다. Claude Code에서는 `--client claude`를 쓴다. 새로 설치했다면 `papers/`가 비어 있고 `review/index.local.html`에서 Folio Space의 빈 목록이 열리는지 확인한다. 기존 자료와 등록 목록은 유지한다. 작업 경로, 검토실을 여는 링크, 점검 결과를 알려 주고 종료한다. `init`, 논문 생성·등록, 조사·실험·심사, 원격 배포를 수행하지 않는다.
-
 **여러 단계를 요청받았거나 기존 연구를 이어갈 때** [연구 진행과 인수인계](references/workflow.md)를 따른다. 논문별로 현재 자료와 마지막으로 검증한 판본을 확인한 뒤 요청한 범위에서 이어 간다. 각 단계의 해당 스킬을 읽고 실제 산출물을 다음 단계에 전달한다. 단독 문헌 조사, 분석, 집필이나 심사 요청은 해당 스킬로 바로 진행할 수 있다.
+
+## 첫 설치와 MCP 등록
+
+1. 사용자가 복제한 FOLIO 루트에서 README의 설치 요청을 받으면 `python3 -B skills/portable.py setup --client codex --with-mcp`를 실행한다. Claude Code에서는 `--client claude`를 쓴다. MCP 등록을 요청하지 않았으면 `--with-mcp`를 뺀다.
+2. 스킬 8개와 `papers/`를 확인하고 `review/index.local.html`을 연다. 새 설치라면 원고가 없는 상태가 정상이다. 기존 원고와 카탈로그는 그대로 둔다.
+3. MCP를 요청받았다면 `literature`와 `zotero` 각각의 로컬 도구 수, 프로젝트 등록 여부와 앱 연결 상태를 구분한다. Codex는 `.codex/config.toml`, Claude Code는 `.mcp.json`을 사용한다. 기존 Codex 설정 병합이 보류되면 사용 가능한 Python 3.11 이상으로 같은 명령을 실행한다. 동명 서버나 비활성화 설정은 바꾸지 않는다.
+4. 현재 앱의 도구 목록을 확인한다. 필요하면 `codex mcp get <이름>` 또는 `claude mcp get <이름>`에서 대상 서버의 상태만 확인한다. 설정 원문과 인증 정보는 출력하지 않는다. 앱에서 확인하지 못했다면 새 세션의 `/mcp` 확인, 프로젝트 신뢰 또는 서버 승인 등 필요한 절차를 안내한다. Zotero 서재 인증은 선택 사항이다. 점검을 위해 문헌을 검색하거나 개인 서재를 열지 않는다.
+5. 설치만 요청받았다면 작업 경로, 검토실 링크와 점검 결과를 알려 주고 종료한다. `init`, 논문 생성·등록, 조사·실험·심사, 원격 배포는 수행하지 않는다.
 
 ## 이식과 점검
 
